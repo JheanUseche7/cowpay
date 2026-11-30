@@ -16,7 +16,7 @@ function CampoFormulario({ id, etiqueta, tipo, valorEjemplo }: CampoFormularioPr
   return (
     <div className={styles.campo}>
       <label htmlFor={id}>{etiqueta}</label>
-      <input id={id} type={tipo} defaultValue={valorEjemplo} />
+      <input id={id} type={tipo} placeholder={valorEjemplo} />
     </div>
   );
 }
@@ -57,7 +57,7 @@ export function EntrarPage() {
             id="clave"
             etiqueta="Contraseña"
             tipo="password"
-            valorEjemplo="password"
+            valorEjemplo="********"
           />
 
           {/* Acciones */}

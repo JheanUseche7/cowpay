@@ -1,0 +1,67 @@
+/* =========================================================
+   Barra superior del panel de administrador
+   Colores: texto #111827 | texto suave #6b7280 | borde #e2e8f0
+   ========================================================= */
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.restaurante,
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.foto {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nombre {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.detalle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.campana {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.campana img {
+  object-fit: contain;
+}
+
+/* Celular: se oculta el texto del usuario para que quepa */
+@media (max-width: 767px) {
+  .barra {
+    padding: 10px 16px;
+  }
+
+  .usuario div {
+    display: none;
+  }
+}

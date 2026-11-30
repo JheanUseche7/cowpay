@@ -1,0 +1,32 @@
+/* =========================================================
+   Estructura del panel de administrador
+   ========================================================= */
+
+.contenedor {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.derecha {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contenido {
+  flex: 1;
+  padding: 24px;
+}
+
+/* Celular: el menú pasa arriba y todo va en una columna */
+@media (max-width: 767px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .contenido {
+    padding: 16px;
+  }
+}

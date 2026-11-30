@@ -1,5 +1,212 @@
+/* =========================================================
+   Menú lateral del administrador
+   Los colores van como variables de .nav (no se usa :root
+   en CSS Modules porque rompe el build).
+   ========================================================= */
+
+/* ---------- 1. Contenedor y variables ---------- */
+
 .nav {
+  --fondo: #f1f5f9;
+  --morado: #7c3aed;
+  --morado-claro: #ede9fe;
+  --texto: #374151;
+  --texto-suave: #6b7280;
+  --borde: #e2e8f0;
+  --rojo: #dc2626;
+  --rojo-claro: #fee2e2;
+
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.botonMenu,
+.logoMenu,
+.botonCerrar {
+  display: none;
+}
+
+
+/* ---------- 2. Lista de opciones ---------- */
+
+.enlaces {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.enlaces a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--texto);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.enlaces a:not(.activo):not(.cerrarSesion):hover {
+  background: var(--borde);
+}
+
+.activo {
+  background: var(--morado-claro);
+  color: var(--morado) !important;
+  font-weight: 600;
+}
+
+
+/* ---------- 3. Parte de abajo ---------- */
+
+.pie {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.pagos {
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.pagosTitulo {
+  margin: 0 0 6px;
+  color: var(--texto-suave);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pagosNombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--morado);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pagosEstado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.enlaces .cerrarSesion {
+  color: var(--rojo);
+  font-weight: 600;
+}
+
+.enlaces .cerrarSesion:hover {
+  background: var(--rojo-claro);
+}
+
+
+/* ---------- 4. Celular: menú hamburguesa a pantalla completa ---------- */
+
+@media (max-width: 767px) {
+  .nav {
+    flex: 0 0 auto;
+  }
+
+  .botonMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--texto);
+    cursor: pointer;
+  }
+
+  .botonMenu:focus-visible,
+  .botonCerrar:focus-visible {
+    outline: 3px solid var(--morado);
+    outline-offset: 2px;
+  }
+
+  .iconoMenu {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .enlaces {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    width: 100vw;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: max(22px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--fondo);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-100%);
+    pointer-events: none;
+    transition: transform 280ms ease, opacity 200ms ease, visibility 0s linear 280ms;
+  }
+
+  .enlacesAbiertos {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition: transform 280ms ease, opacity 200ms ease, visibility 0s;
+  }
+
+  .logoMenu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .logoMovil {
+    width: min(180px, 55vw);
+    height: auto;
+  }
+
+  .botonCerrar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--texto);
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enlaces {
+      transition-duration: 0.01ms;
+    }
+  }
 }
