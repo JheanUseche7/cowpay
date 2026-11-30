@@ -89,7 +89,7 @@ Referencia: [panel](https://www.figma.com/design/Jl44XTkbSj8jzWkU3n4VG1/COMPLETE
 
 | Ruta | Pantalla | Prioridad |
 | --- | --- | --- |
-| `/mesero/entrar` | Inicio de sesión del mesero | P0 |
+| `/mesero/login` | Inicio de sesión del mesero | P0 |
 | `/mesero` | Resumen del turno | P0 |
 | `/mesero/mesas` | Mesas y sus estados de ejemplo | P0 |
 | `/mesero/mesas/[id]` | Detalle de mesa y acciones | P0 |
@@ -252,7 +252,7 @@ Este inventario corresponde a los archivos preparados el 20 de noviembre. La rut
 | `/cocina/perfil` | `src/features/cocina/pages/PerfilPage.tsx` |
 | `/cocina/recuperar` | `src/features/cocina/pages/RecuperarPage.tsx` |
 | `/cocina/turno` | `src/features/cocina/pages/TurnoPage.tsx` |
-| `/mesero/entrar` | `src/features/mesero/pages/EntrarPage.tsx` |
+| `/mesero/login` | `src/features/mesero/pages/EntrarPage.tsx` |
 | `/mesero/historial` | `src/features/mesero/pages/HistorialPage.tsx` |
 | `/mesero/mesas/[id]/cobrar` | `src/features/mesero/pages/CobrarMesaPage.tsx` |
 | `/mesero/mesas/[id]/cuenta` | `src/features/mesero/pages/CuentaMesaPage.tsx` |

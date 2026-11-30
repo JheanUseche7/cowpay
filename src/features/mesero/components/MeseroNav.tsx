@@ -64,7 +64,7 @@ export function MeseroNav() {
         ))}
         <div className={styles.nombreRestaurante}>
           <h2>Arepique<br /><span>Mesero</span></h2>
-          <Link className={styles.cerrarSesion} href="/mesero/entrar" onClick={cerrarMenu}>
+          <Link className={styles.cerrarSesion} href="/mesero/login" onClick={cerrarMenu}>
             Cerrar Sesión
           </Link>
         </div>

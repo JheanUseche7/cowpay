@@ -14,7 +14,7 @@ export function RecuperarPage() {
           <button className={styles.boton}
           type="submit">Enviar Solicitud</button>
           <Link className={styles.formularios}
-          href={"/mesero/entrar"}>Volver al Login</Link>
+          href={"/mesero/login"}>Volver al Login</Link>
       </form>
     </main>
   );

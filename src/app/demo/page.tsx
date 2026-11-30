@@ -147,7 +147,7 @@ export default function Page() {
         <p>Responsable: Samuel Correa</p>
         <ul>
           <li>
-            <Link href="/mesero/entrar">/mesero/entrar</Link>
+            <Link href="/mesero/login">/mesero/login</Link>
           </li>
           <li>
             <Link href="/mesero">/mesero</Link>

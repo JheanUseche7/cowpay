@@ -15,10 +15,10 @@ export function EntrarPage() {
         <p className={styles.formularios}>Ingresa a tu cuenta de mesero para iniciar el turno</p>
           <label className={styles.formularios}
           htmlFor="usuario/correo">Usuario/Correo:</label>
-          <input className={styles.formularios} id="usuario/correo" type="email" />
+          <input className={styles.formularios} id="usuario/correo" type="email" placeholder="rx3card@gmail.com"/>
           <label className={styles.formularios}
           htmlFor="contraseña">Contraseña:</label>
-          <input className={styles.formularios} id="contraseña" type="password" />
+          <input className={styles.formularios} id="contraseña" type="password" placeholder="**********"/>
           <button className={styles.boton}
           type="submit"><Link href={"/mesero"}>Iniciar sesion</Link></button>
           <Link className={styles.formularios}
