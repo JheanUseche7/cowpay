@@ -153,6 +153,41 @@ export function InicioPublicoPage() {
           </div>
         </div>
       </section>
+
+      <section className={styles.pararestaurantes}>
+        <div className={styles.prestaurantes}>
+          <h4>PARA RESTAURANTES</h4>
+        </div>
+        <div className={styles.restaurantetitulo}>
+          <h1> Menos filas en caja, más mesas atendidas.</h1>
+          <p>Tus clientes piden y pagan desde su celular. Tú recibes los pedidos directo en cocina, cobras más rapido y dejas de imprimir cartas cada vez de cambias un precio.</p>
+          <ul>
+            <li> ✓Menú digital que actualizas tú mismo, sin reimprimir nada</li>
+            <li>✓Los pedidos entran directo a la pantalla de cocina</li>
+            <li>✓La cuenta se divide sola: el mesero no hace cálculos</li>
+            <li>✓Reseñas verificadas de gente que si comió en tu local</li>
+          </ul>
+        </div>
+        <div className={styles.verplanes}></div>
+        <button className={styles.boton}>
+          <ArrowRight size={16}/>
+          Ver planes
+        </button>
+        <div className={styles.paraimagen}>
+          <img  
+          src="/media/publico/pararestaurantes.png"
+          alt="personas tomando algo"
+          ></img>
+          <img src="/media/publico/pararestaurantes1.png"
+          alt="personas en restaurante"
+          ></img>
+          <img src="/media/publico/pararestaurantes3.png"
+          alt="personas viendo una pantalla"
+          ></img>
+        </div>
+      </section>
+
+    
     </main>
   );
 }

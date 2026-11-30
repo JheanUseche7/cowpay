@@ -46,9 +46,10 @@
 
 .paso p {
   margin: 0;
-  font-size: 11px;
-  line-height: 17px;
+  font-size: 16px;
+  line-height: 20px;
   color: #6b7280;
+ 
 }
 
 @media (max-width: 768px) {

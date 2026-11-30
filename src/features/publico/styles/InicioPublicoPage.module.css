@@ -171,10 +171,11 @@
 }
 
 .paracomensales >p {
-  font-size: 13px;
+  font-size: 16px;
   color: #6b6b73;
   margin-bottom: 40px;
 }
+
 
 .comensales {
   display:grid;
@@ -206,7 +207,7 @@
 }
 
 .comensales p {
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.6;
   color: #6b6b73;
   margin: 0;
