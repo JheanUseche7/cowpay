@@ -1,7 +1,141 @@
-.page {
-  padding: 24px;
+/* =========================================================
+    Login de administrador (/admin/entrar)
+    Colores usados:
+    morado #7c3aed (hover #6d28d9) | texto #111827
+    texto suave #6b7280 | borde #e2e8f0 | fondo #f8fafc
+   ========================================================= */
+
+
+/* ---------- 1. Estructura de la página (dos columnas) ---------- */
+
+.pagina {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
 }
 
-.page h1 {
-  margin-top: 0;
+
+/* ---------- 2. Columna izquierda: imagen de fondo ---------- */
+
+.imagen {
+  position: relative;
+  background: #111827;
+}
+
+/* La opacidad va en ::before para no afectar nada más */
+.imagen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/media/admin/login-fondo.jpg") center / cover no-repeat;
+  opacity: 0.3;
+}
+
+
+/* ---------- 3. Columna derecha: contenedor y tarjeta ---------- */
+
+.lado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ---------- 4. Cabecera de la tarjeta ---------- */
+
+.logo {
+  align-self: center;
+  width: 120px;
+  height: auto;
+}
+
+.titulo {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.subtitulo {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+/* ---------- 5. Campos del formulario ---------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.campo input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+
+/* ---------- 6. Botón y enlace ---------- */
+
+.boton {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: #6d28d9;
+}
+
+.enlace {
+  text-align: center;
+  font-size: 14px;
+  color: #7c3aed;
+  text-decoration: underline;
+}
+
+
+/* ---------- 7. Celular: una sola columna, sin imagen ---------- */
+
+@media (max-width: 768px) {
+  .pagina {
+    grid-template-columns: 1fr;
+  }
+
+  .imagen {
+    display: none;
+  }
 }
