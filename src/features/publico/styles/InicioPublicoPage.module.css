@@ -151,3 +151,65 @@
   margin: 0 auto 40px;
 }
 
+
+.paracomensales {
+  max-width: 1010px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.para {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.paracomensales >h2 {
+  font-size: 30px;
+  margin: 12px ;
+
+}
+
+.paracomensales >p {
+  font-size: 13px;
+  color: #6b6b73;
+  margin-bottom: 40px;
+}
+
+.comensales {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+  text-align: left;
+}
+
+
+.dividirsinpelear,
+.reseñasvalen,
+.todohistorial,
+.tufavorito,
+.amigosguardados,
+.avisospedido {
+  background-color: #f6f6f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px 12px;
+
+}
+
+
+.comensales h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 14 px;
+
+}
+
+.comensales p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #6b6b73;
+  margin: 0;
+
+}
+  
