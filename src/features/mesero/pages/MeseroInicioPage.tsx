@@ -2,13 +2,13 @@ import Link from "next/link";
 import styles from "../styles/MeseroInicioPage.module.css";
 
 const clientesUltimosDias = [
-  { dia: "Lun", cantidad: 10 },
-  { dia: "Mar", cantidad: 7 },
-  { dia: "Mié", cantidad: 6 },
-  { dia: "Jue", cantidad: 9 },
-  { dia: "Vie", cantidad: 8 },
-  { dia: "Sáb", cantidad: 12 },
-  { dia: "Hoy", cantidad: 2 },
+  { dia: "Lun", cantidad: 15 },
+  { dia: "Mar", cantidad: 12 },
+  { dia: "Mié", cantidad: 19 },
+  { dia: "Jue", cantidad: 15 },
+  { dia: "Vie", cantidad: 25 },
+  { dia: "Sáb", cantidad: 34 },
+  { dia: "Hoy", cantidad: 39 },
 ];
 
 export function MeseroInicioPage() {
@@ -52,7 +52,7 @@ export function MeseroInicioPage() {
               <div className={styles.areaBarra}>
                 <span
                   className={styles.barra}
-                  style={{ height: `${(cantidad / 12) * 100}%` }}
+                  style={{ height: `${(cantidad / 50) * 100}%` }}
                   aria-hidden="true"
                 />
               </div>

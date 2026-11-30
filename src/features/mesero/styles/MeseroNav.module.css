@@ -1,9 +1,9 @@
 :root {
   --color-blanco: #ffffff;
-  --color-agua-marina-hover: #0d9488;
+  --color-agua-marina: #0d9488;
   --color-agua-marina-active: #167169;
   --color-rojo: #dc2626;
-  --color-rojo-hover: #c10000;
+  --color-rojo-hover: #9c2020;
   --color-rojo-active: #840000;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .activo {
-  background: var(--color-agua-marina-hover);
+  background: var(--color-agua-marina);
 }
 
 .nombreRestaurante {
@@ -66,7 +66,7 @@
 
 .nombreRestaurante span {
   display: block;
-  color: var(--color-agua-marina-hover);
+  color: var(--color-agua-marina);
   font-size: 12px;
   text-align: center;
 }
@@ -80,7 +80,9 @@
 .nombreRestaurante .cerrarSesion:active { background: var(--color-rojo-active); }
 
 @media (max-width: 767px) {
-  .nav { flex: 0 0 auto; }
+  .nav {
+    flex: 0 0 auto;
+  }
 
   .botonMenu {
     display: flex;
@@ -107,7 +109,10 @@
     outline-offset: 2px;
   }
 
-  .iconoMenu { font-size: 20px; line-height: 1; }
+  .iconoMenu {
+    font-size: 20px;
+    line-height: 1;
+  }
 
   .enlaces {
     position: fixed;
@@ -128,7 +133,7 @@
     opacity: 0;
     visibility: hidden;
     transform: translateX(-100%);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease,
+    transition: transform 280ms, opacity 200ms ease,
       visibility 0s linear 280ms;
     pointer-events: none;
   }
@@ -138,7 +143,7 @@
     visibility: visible;
     transform: translateX(0);
     pointer-events: auto;
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease,
+    transition: transform 280ms, opacity 200ms ease,
       visibility 0s;
   }
 
@@ -176,13 +181,20 @@
     cursor: pointer;
   }
 
-  .botonCerrar span { font-size: 30px; line-height: 1; }
-  .enlaces a { flex: 0 0 auto; padding: 13px 14px; font-size: 16px; }
-  .nombreRestaurante { margin-top: auto; padding-top: 24px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .enlaces { transition-duration: 0.01ms; }
+  .botonCerrar span {
+    font-size: 30px;
+    line-height: 1;
   }
+  .enlaces a { 
+    flex: 0 0 auto;
+    padding: 13px 14px;
+    font-size: 16px;
+  }
+  .nombreRestaurante {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
 }
 @media (min-width: 768px) and (max-width: 1100px) {
   .nav {
@@ -196,7 +208,7 @@
   .enlaces a {
     padding: clamp(6px, 1.05vh, 10.5px) 12px;
     font-size: clamp(19.5px, 1.875vw, 21px);
-    line-height: 1.15;
+    line-height: 1.45;
   }
 
   .nombreRestaurante {
