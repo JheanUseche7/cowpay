@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AdminHeader } from "../../features/admin/components/AdminHeader";
+import { AdminHeader } from "../../../features/admin/components/AdminHeader";
 
 export const metadata = { robots: { index: false, follow: false } };
 
