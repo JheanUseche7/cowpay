@@ -1,6 +1,7 @@
 import Image from "next/image";
 import styles from "../styles/EntrarPage.module.css";
 import Link from "next/link";
+import { User, LockKeyhole } from "lucide-react"
 
 export function EntrarPage() {
   return (
@@ -15,10 +16,16 @@ export function EntrarPage() {
         <p className={styles.formularios}>Ingresa a tu cuenta de mesero para iniciar el turno</p>
           <label className={styles.formularios}
           htmlFor="usuario/correo">Usuario/Correo:</label>
-          <input className={styles.formularios} id="usuario/correo" type="email" placeholder="rx3card@gmail.com"/>
+          <div className={styles.contenedorFormulario}>
+            <User className={styles.icono} size={18}></User>
+            <input className={styles.formularios} id="usuario/correo" type="email" placeholder="rx3card@gmail.com"/>
+          </div>
           <label className={styles.formularios}
           htmlFor="contraseña">Contraseña:</label>
+          <div className={styles.contenedorFormulario}>
+            <LockKeyhole className={styles.icono} size={18}></LockKeyhole>
           <input className={styles.formularios} id="contraseña" type="password" placeholder="**********"/>
+          </div>
           <button className={styles.boton}
           type="submit"><Link href={"/mesero"}>Iniciar sesion</Link></button>
           <Link className={styles.formularios}
