@@ -1,7 +1,105 @@
-.page {
-  padding: 24px;
+.page{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #ffff;
 }
 
-.page h1 {
-  margin-top: 0;
+.contenedor{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  border: 1px solid #d5d9dd;
+  box-shadow: -12px 15px 20px 3px #0F172A08;
+  border-radius: 15px;
+  width: 400px;
+  height: 50vh;
+  gap: 5px;
+}
+
+.logo{
+  display: block;
+  height: 6vh;
+  width: auto;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+p.formularios{
+  color: #6B7280;
+}
+
+label.formularios{
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #111827;
+  width: 80%;
+  text-align: left;
+}
+
+input.formularios{
+  width: 80%;
+  height: 38px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  box-sizing: border-box;
+}
+
+input.formularios:focus{
+  border: 1px solid #0D9488;
+  outline: 2px solid #0D9488;
+}
+
+.boton{
+  margin: 14px;
+  width: 80%;
+  height: 52px;
+  border: 1px solid #0D9488;
+  border-radius: 12px;
+  background-color: #0D9488;
+  color: #ffff;
+  cursor: pointer;
+}
+
+.boton:hover{
+  background-color: #167169;
+}
+
+.boton:active{
+  background-color: #215c57;
+}
+
+button.boton a{
+  color: #E2E8F0;
+  text-decoration: none;
+}
+
+a.formularios{
+  color: #0D9488;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 14px;
+}
+
+@media (max-width: 767px) {
+  .contenedor{
+    width: 370px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .contenedor {
+    width: 400px;
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .logo {
+    height: 40px;
+  }
 }

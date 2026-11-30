@@ -1,11 +1,29 @@
+import Image from "next/image";
 import styles from "../styles/EntrarPage.module.css";
+import Link from "next/link";
 
 export function EntrarPage() {
   return (
     <main className={styles.page}>
-      <h1>Iniciar sesión</h1>
-      <p>Responsable: Samuel Correa</p>
-      <p>Aquí mostraremos el formulario de inicio de sesión del mesero</p>
+      <form className={styles.contenedor} action="">
+        <Image
+        className={styles.logo}
+        src="/media/compartido/logo-cowpay-removebg.png"
+        alt="Logo"
+        width={200}
+        height={100} />
+        <p className={styles.formularios}>Ingresa a tu cuenta de mesero para iniciar el turno</p>
+          <label className={styles.formularios}
+          htmlFor="usuario/correo">Usuario/Correo:</label>
+          <input className={styles.formularios} id="usuario/correo" type="email" />
+          <label className={styles.formularios}
+          htmlFor="contraseña">Contraseña:</label>
+          <input className={styles.formularios} id="contraseña" type="password" />
+          <button className={styles.boton}
+          type="submit"><Link href={"/mesero"}>Iniciar sesion</Link></button>
+          <Link className={styles.formularios}
+          href={"/mesero/recuperar"}>Pedir cambio de contraseña al admin</Link>
+      </form>
     </main>
   );
 }
