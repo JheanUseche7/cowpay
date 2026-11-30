@@ -1,7 +1,305 @@
-.page {
-  padding: 24px;
+/* =========================================================
+    Panel principal del administrador (/admin)
+    Colores: morado #7c3aed | texto #111827 | texto suave #6b7280
+    borde #e2e8f0 | verde #16a34a | azul #2563eb | naranja #ea580c
+   ========================================================= */
+
+
+/* ---------- 1. Página y saludo ---------- */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.page h1 {
-  margin-top: 0;
+.titulo {
+  margin: 0;
+  color: #111827;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+
+/* ---------- 2. Tarjetas de resumen ---------- */
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tarjeta,
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.tarjeta {
+  padding: 20px;
+}
+
+.tarjetaCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tarjetaTitulo {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.iconoTarjeta {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.morado { background: #ede9fe; color: #7c3aed; }
+.azul { background: #dbeafe; color: #2563eb; }
+.verde { background: #dcfce7; color: #16a34a; }
+.naranja { background: #ffedd5; color: #ea580c; }
+
+.tarjetaValor {
+  margin: 12px 0 0;
+  color: #111827;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tarjetaNota {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0;
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ---------- 3. Dos columnas: alertas/platos y órdenes ---------- */
+
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.columnaIzquierda {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panelCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panelTitulo {
+  margin: 0;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insignia {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ---------- 4. Alertas de inventario ---------- */
+
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.alertaAdvertencia { background: #fef3c7; }
+.alertaCritica { background: #fee2e2; }
+
+.iconoAlerta {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.alertaAdvertencia .iconoAlerta { background: #f59e0b; }
+.alertaCritica .iconoAlerta { background: #dc2626; }
+
+.alertaNombre {
+  margin: 0;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.alertaDetalle {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.alertaCritica .alertaDetalle {
+  color: #dc2626;
+}
+
+
+/* ---------- 5. Platos más vendidos ---------- */
+
+.plato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.posicion {
+  width: 14px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fotoPlato {
+  border-radius: 8px;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.platoNombre {
+  margin: 0;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.platoPedidos {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+
+/* ---------- 6. Tabla de órdenes recientes ---------- */
+
+.tablaEnvoltura {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabla th {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tabla td {
+  padding: 14px 8px;
+  color: #374151;
+}
+
+.numeroOrden,
+.total {
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.metodo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.metodo svg {
+  color: #7c3aed;
+}
+
+.estado {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.completado { background: #dcfce7; color: #16a34a; }
+.procesando { background: #dbeafe; color: #2563eb; }
+.pendiente { background: #fef3c7; color: #d97706; }
+
+
+/* ---------- 7. Tablet y celular ---------- */
+
+@media (max-width: 1100px) {
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo {
+    font-size: 22px;
+  }
 }

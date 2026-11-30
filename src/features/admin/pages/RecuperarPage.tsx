@@ -53,7 +53,7 @@ export function RecuperarPage() {
           <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" className={styles.boton}>
             Enviar correo de recuperación
           </a>
-          <Link href="/admin/entrar"  className={styles.enlace}>
+          <Link href="/admin/login"  className={styles.enlace}>
             Volver a iniciar sesión
           </Link>
         </div>
