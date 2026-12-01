@@ -1,25 +1,76 @@
-# Modelo de datos para los accesos de CowPay
+# Base del backend de CowPay
 
-Vamos a usar este modelo en KAN-99 para definir qué datos necesita el servidor al iniciar sesión y al decidir a qué panel puede entrar cada persona. Primero acordamos las reglas y después las llevamos a un esquema de Prisma para PostgreSQL.
+En `backEnd` dejé preparado el esquema de PostgreSQL, la primera migración y el archivo de conexión que va a usar nuestro servidor. Este es un punto para guardar el avance y abrir un PR. El siguiente bloque de trabajo será hacer funcionar el acceso de SuperAdmin y dejar un ejemplo para que todos podamos conectar las demás pantallas.
 
-## Restaurante
+## Qué hice y cómo lo hice
 
-Vamos a guardar un `id` y un `nombre` por restaurante. El `id` identifica al restaurante aunque cambie su nombre.
+| Qué preparé | Cómo lo hice y para qué sirve |
+| --- | --- |
+| Herramientas del backend | Instalé Better Auth para el inicio y cierre de sesión. Agregué Prisma 7, su cliente, el adaptador de PostgreSQL, `pg` y `dotenv`. `dotenv` permite que los comandos de Prisma lean la configuración de `.env`. |
+| Permisos de instalación | pnpm pidió autorización para los scripts de instalación de `prisma` y `@prisma/engines`. Los aprobé con `pnpm approve-builds` y la decisión quedó guardada en `pnpm-workspace.yaml`. |
+| Modelo de datos | Usé `pnpm exec prisma init --datasource-provider postgresql` para preparar Prisma. En [schema.prisma](../prisma/schema.prisma) fuimos agregando los modelos y revisándolos con `pnpm exec prisma validate`. |
+| Base de desarrollo | Arranqué PostgreSQL en mi PC con `pnpm exec prisma dev --name cowpay`. Copié las direcciones de conexión a mi `.env` y comprobé que Prisma se conectaba con la consulta `SELECT 1;`. |
+| Primera migración | Ejecuté `pnpm exec prisma migrate dev --name init_cowpay`. La [migración](../prisma/migrations/20261201022803_init_cowpay/migration.sql) contiene el SQL para crear las tablas, las claves y las relaciones. |
+| Cliente de Prisma | Ejecuté `pnpm exec prisma generate`. Prisma leyó el esquema y creó el cliente de TypeScript en `src/generated/prisma`. En [prisma.ts](../src/server/db/prisma.ts) usamos `DATABASE_URL` y el adaptador de PostgreSQL para preparar el cliente que va a importar el código del servidor. |
 
-## Cuenta
+## Cómo quedaron las cuentas
 
-Vamos a guardar un `id`, un `nombre`, un `correo`, un `rol` y un `restauranteId`. Vamos a empezar con correo y contraseña para todos los roles. Cada correo identifica una sola cuenta.
-
-| Rol | Restaurante asociado | Creación de la cuenta |
+| Modelo | Cómo entra | Restaurante |
 | --- | --- | --- |
-| `SUPERADMIN` | Ninguno | Vamos a inicializar únicamente nuestra cuenta de superadmin al preparar la base. |
-| `ADMIN` | Obligatorio | Superadmin crea la cuenta para el restaurante correspondiente. |
-| `MESERO`, `COCINA`, `CAJERO` | Obligatorio | El administrador crea la cuenta para su propio restaurante. |
-| `COMENSAL` | Ninguno | El comensal se registra por su cuenta desde el formulario público. |
+| `SuperAdmin` | Correo y contraseña | Administra CowPay. Su cuenta es la única que vamos a inicializar al preparar la base. |
+| `Admin` | Correo y contraseña | Administra el restaurante indicado en su `restauranteId`. |
+| `Mesero`, `Cocina` y `Cajero` | Correo y contraseña | Cada cuenta pertenece al restaurante indicado en su `restauranteId`. |
+| `Comensal` | Usuario o correo, más contraseña | Se registra por su cuenta y puede visitar distintos restaurantes. |
 
-Cuando una cuenta pertenece a un restaurante, su `restauranteId` apunta al `id` de ese restaurante. Por ejemplo, si Arepique tiene el ID `r1`, una cuenta con rol `MESERO` y `restauranteId = r1` puede acceder al panel de mesero y a los datos permitidos de Arepique. Vamos a comprobar el rol y el restaurante en el servidor.
+Cada modelo guarda el correo real en `email`. Como `@unique` se aplica por tabla, podemos usar un correo una vez como SuperAdmin y otra vez como Comensal. Para el nombre de usuario de Comensal vamos a tratar `Rx3card` y `rx3card` como el mismo usuario. Configuraremos ese comportamiento con Better Auth al conectar el acceso.
 
-## Decisiones pendientes
+`Restaurante` guarda `id`, nombre, NIT y logo opcional. En las cuentas del restaurante, `restauranteId` guarda el ID y `restaurante` permite consultar el negocio con Prisma. Desde el restaurante podemos consultar sus administradores, meseros, cuentas de cocina y cajeros.
 
-- Vamos a elegir una biblioteca de autenticación mantenida antes de definir cómo se almacenan las credenciales y las sesiones. Vamos a guardar las contraseñas en forma de hash, un valor que permite comprobarlas sin guardar el texto original.
-- Vamos a acordar cómo crear las cuentas necesarias para la demo mientras las pantallas de gestión están en el backlog. Mantenemos la regla de inicializar únicamente nuestra cuenta de superadmin.
+Ya definimos `SessionSuperAdmin`, `CredencialSuperAdmin` y `VerificacionSuperAdmin`. Son las tablas que Better Auth va a usar para las sesiones, la contraseña protegida y las solicitudes temporales. La regla de dos horas para la sesión de SuperAdmin se aplicará cuando configuremos Better Auth.
+
+## Punto donde paramos
+
+- Ya probamos que Prisma llega a PostgreSQL con `SELECT 1;`, guardamos la primera migración y generamos el cliente.
+- Dejamos escrito el cliente compartido en `src/server/db/prisma.ts`. Su primera consulta desde la aplicación queda pendiente.
+- La última revisión de tipos se detuvo porque `.next/types/validator.ts` todavía apunta a `/admin/entrar`. En el código actual esa página está en `/admin/login`. Primero regeneramos los tipos de Next.js y luego volvemos a revisar.
+- Nos falta configurar Better Auth, inicializar la única cuenta de SuperAdmin, probar su login y logout, proteger el panel en el servidor y dejar el ejemplo de integración.
+- Vamos a acordar cómo disponer de las cuentas de Admin y del personal para la demo mientras las pantallas de gestión sigan en el backlog. El registro de Comensal irá por su formulario público.
+
+## Cómo reviso y publico mi rama
+
+En Warp, desde la carpeta `cowpay`, detengo con `Ctrl+C` el servidor de Next.js si tengo `pnpm dev` corriendo. Después ejecuto:
+
+```powershell
+pnpm exec next typegen
+pnpm exec tsc --noEmit
+```
+
+El primer comando vuelve a generar los tipos con las rutas actuales. El segundo revisa los tipos del proyecto. Si todavía sale un error, reviso qué ruta o archivo menciona antes de dar la comprobación por pasada. El archivo `.next/types/validator.ts` lo genera Next.js.
+
+Con `git status --short --branch` compruebo que sigo en `backEnd` y veo qué archivos cambiaron. Selecciono la documentación y los archivos de la base:
+
+```powershell
+git add -- .gitignore package.json pnpm-lock.yaml pnpm-workspace.yaml prisma7.config.ts prisma/schema.prisma prisma/migrations src/server/db/prisma.ts docs/modelo-de-datos.md
+git diff --cached --name-status
+```
+
+`git add` prepara los archivos para el commit. `git diff --cached --name-status` muestra los que quedaron seleccionados. Las direcciones de mi `.env`, `node_modules`, `.next`, `next-env.d.ts` y `src/generated/prisma` se quedan en mi equipo. Subimos el esquema y la migración para que cada compañero pueda generar el cliente y crear sus tablas en su base.
+
+Cuando la lista esté bien y la revisión de tipos pase, guardo el avance y subo la rama:
+
+```powershell
+git commit -m "KAN-94: preparar base de datos de CowPay"
+git push -u origin backEnd
+```
+
+El commit guarda el avance en mi PC. El push sube `backEnd` a GitHub y `-u` vincula mi rama local con la remota. Después abro un PR de `backEnd` hacia `main` y pido revisión. En ese PR mostramos la base que ya preparamos y dejamos el login como el siguiente trabajo.
+
+## Cómo seguimos trabajando en equipo
+
+- **Mientras revisamos el PR**, Useche sigue con la landing. Samuel sigue con Mesero. Palma sigue con los accesos y paneles iniciales de Admin y SuperAdmin. Evanz sigue con Cocina y Caja. Cada uno trabaja en su rama y puede probar sus pantallas con datos de ejemplo.
+- **Cuando el PR entre a `main`**, actualizamos nuestras copias con el recorrido de [trabajo colaborativo](trabajo-colaborativo.md#5-empezar-una-tarea-nueva). Quien ya tiene una tarea en curso conserva su rama. Si necesita esta base en esa tarea, guarda su avance y sigue el paso de [recibir cambios del equipo en su rama](trabajo-colaborativo.md#6-continuar-mañana-con-la-misma-tarea).
+- **Para trabajar solo en pantallas**, cuando ya tengan esta base integrada ejecutamos `pnpm install` para recibir las nuevas dependencias, `pnpm exec prisma generate` para preparar el cliente local y `pnpm dev` para abrir la aplicación. Las pantallas con datos de ejemplo pueden avanzar sin arrancar PostgreSQL.
+- **Para probar el backend**, cada quien crea su base de desarrollo en su PC con `pnpm exec prisma dev --name cowpay` y copia a su propio `.env` las líneas `DATABASE_URL` y `SHADOW_DATABASE_URL` que aparezcan. En otra pestaña ejecuta `pnpm exec prisma migrate dev` para aplicar la migración compartida y `pnpm exec prisma generate` para generar el cliente. Los puertos salen en su propia terminal y la base local queda con sus propios datos.
+- **Para conectar accesos**, primero voy a probar SuperAdmin y dejar un ejemplo con los campos del formulario, cómo llamar al servidor, qué hacer con los errores y cómo comprobar la sesión. Después conectamos por separado Mesero (KAN-131), Admin y SuperAdmin (KAN-130), Cocina y Caja (KAN-132) y Comensal (KAN-133). Los responsables de las pantallas usan ese acuerdo y yo preparo las funciones compartidas de autenticación, sesiones y permisos.
+
+En Jira seguimos separando pantalla, backend e integración. El PR de esta base sirve como evidencia de KAN-94. La prueba de login hará parte de KAN-95 y la conexión de cada área se sigue en su propia tarjeta.

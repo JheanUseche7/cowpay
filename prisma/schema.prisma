@@ -12,17 +12,19 @@ datasource db {
   provider = "postgresql"
 }
 
+// Aquí guardamos los restaurantes y podemos ver qué cuentas trabajan en cada uno.
 model Restaurante {
   id String @id @default(uuid())
-  nombre String
+  nombre String // Guardamos el NIT como texto para conservar su formato.
   nit String
-  logoUrl String?
+  logoUrl String? // Estas listas se consultan usando el restauranteId de cada cuenta.
   admins Admin[]
   meseros Mesero[]
   cocinas Cocina[]
   cajeros Cajero[]
 }
 
+// Es la cuenta que vamos a crear al preparar la base para administrar CowPay.
 model SuperAdmin {
   id String @id
   name String
@@ -30,9 +32,13 @@ model SuperAdmin {
   emailVerified Boolean
   image String?
   createdAt DateTime
-  updatedAt DateTime
+  updatedAt DateTime 
+  sessions SessionSuperAdmin[]
+  accounts CredencialSuperAdmin[]
+  // sessions son los accesos abiertos y accounts son los métodos para entrar.
 }
 
+// SuperAdmin crea esta cuenta para que administre un restaurante.
 model Admin {
   id String @id
   name String
@@ -43,8 +49,10 @@ model Admin {
   updatedAt DateTime
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+  // Guardamos el ID del restaurante y con restaurante podemos consultar sus datos. las FK(s)
 }
 
+// Cuenta que crea el admin para un mesero de su restaurante.
 model Mesero {
   id String @id
   name String
@@ -57,6 +65,7 @@ model Mesero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
 }
 
+// Cuenta que crea el admin para alguien de cocina de su restaurante.
 model Cocina {
   id String @id
   name String
@@ -69,6 +78,7 @@ model Cocina {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
 }
 
+// Cuenta que crea el admin para alguien de caja de su restaurante.
 model Cajero {
   id String @id
   name String
@@ -81,13 +91,60 @@ model Cajero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
 }
 
+// El comensal se registra por su cuenta y puede entrar con el usuario o el correo.
 model Comensal {
   id String @id
   name String
   email String @unique
-  username String? @unique
+  username String? @unique  // Vamos a pedir el usuario (username) al registrarse.
   emailVerified Boolean
   image String?
   createdAt DateTime
   updatedAt DateTime
+}
+
+// Aquí Better Auth guarda cada sesión de SuperAdmin, por ejemplo la del PC y la del celular.
+model SessionSuperAdmin {
+  id String @id
+  token String @unique //token que pide Better Auth para autenticar al usuario en la API de Next.js. Lo llena SOLO.
+  expiresAt DateTime // Guarda hasta qué hora puede seguir abierta esta sesión.
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String? // Puede guardar la IP desde la que se inició sesión.
+  userAgent String? //permite guardar información que envía el navegador, como «Brave en Windows».
+  userId String
+  user SuperAdmin @relation(fields: [userId], references: [id])
+}
+
+// Aquí Better Auth guarda cómo entra el SuperAdmin y verifica su contraseña.
+model CredencialSuperAdmin {
+  id String @id // Es el ID de esta credencial.
+  accountId String @unique // Con correo y contraseña, Better Auth pone aquí el mismo ID que en userId.
+  providerId String // Better Auth pone "credential" cuando entramos con correo y contraseña.
+  userId String // Es el ID del SuperAdmin al que pertenece esta credencial.
+  user SuperAdmin @relation(fields: [userId], references: [id])
+  password String? // Aquí Better Auth guarda el hash para comprobar la contraseña.
+
+  // Estos campos quedan vacíos cuando entramos con correo y contraseña.
+  accessToken String? // Da acceso a un servicio externo, como Google.
+  refreshToken String? // Sirve para pedir otro accessToken cuando vence.
+  idToken String? // Trae datos de la cuenta confirmados por ese servicio.
+  accessTokenExpiresAt DateTime? // Fecha y hora en que vence el accessToken.
+  refreshTokenExpiresAt DateTime? // Fecha y hora en que vence el refreshToken.
+  scope String? // Permisos que la persona le dio a CowPay en ese servicio.
+
+  createdAt DateTime
+  updatedAt DateTime
+}
+
+// Aquí Better Auth guarda las solicitudes temporales de verificación.
+model VerificacionSuperAdmin {
+  id         String   @id
+  identifier String   // Sirve para encontrar la solicitud.
+  value      String   // Guarda el dato asociado, por ejemplo el ID de la cuenta.
+  expiresAt  DateTime // Hasta cuándo se puede usar la solicitud.
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
 }

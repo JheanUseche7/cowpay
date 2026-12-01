@@ -22,9 +22,12 @@
   "packageManager": "pnpm@12.21.0",
   "type": "module",
   "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "better-auth": "^1.7.29",
     "lucide-react": "^1.76.0",
     "next": "^16.4.6",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0"
