@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Restaurante {
+  id String @id @default(uuid())
+  nombre String
+  nit String
+  logoUrl String?
+  admins Admin[]
+  meseros Mesero[]
+  cocinas Cocina[]
+  cajeros Cajero[]
+}
+
+model SuperAdmin {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+}
+
+model Admin {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+  restauranteId String
+  restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+}
+
+model Mesero {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+  restauranteId String
+  restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+}
+
+model Cocina {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+  restauranteId String
+  restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+}
+
+model Cajero {
+  id String @id
+  name String
+  email String @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+  restauranteId String
+  restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+}
+
+model Comensal {
+  id String @id
+  name String
+  email String @unique
+  username String? @unique
+  emailVerified Boolean
+  image String?
+  createdAt DateTime
+  updatedAt DateTime
+}
