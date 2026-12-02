@@ -12,12 +12,18 @@ datasource db {
   provider = "postgresql"
 }
 
+enum EstadoRestaurante {
+  ACTIVO
+  INACTIVO
+}
+
 // Aquí guardamos los restaurantes y podemos ver qué cuentas trabajan en cada uno.
 model Restaurante {
   id String @id @default(uuid())
   nombre String // Guardamos el NIT como texto para conservar su formato.
   nit String
   logoUrl String? // Estas listas se consultan usando el restauranteId de cada cuenta.
+  estado EstadoRestaurante @default(ACTIVO)
   admins Admin[]
   meseros Mesero[]
   cocinas Cocina[]
@@ -50,6 +56,8 @@ model Admin {
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   // Guardamos el ID del restaurante y con restaurante podemos consultar sus datos. las FK(s)
+  accounts CredencialAdmin[]
+  sessions SessionAdmin[]
 }
 
 // Cuenta que crea el admin para un mesero de su restaurante.
@@ -63,6 +71,8 @@ model Mesero {
   updatedAt DateTime
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+  accounts CredencialMesero[]
+  sessions SessionMesero[]
 }
 
 // Cuenta que crea el admin para alguien de cocina de su restaurante.
@@ -76,6 +86,8 @@ model Cocina {
   updatedAt DateTime
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+  accounts CredencialCocina[]
+  sessions SessionCocina[]
 }
 
 // Cuenta que crea el admin para alguien de caja de su restaurante.
@@ -89,6 +101,8 @@ model Cajero {
   updatedAt DateTime
   restauranteId String
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
+  accounts CredencialCajero[]
+  sessions SessionCajero[]
 }
 
 // El comensal se registra por su cuenta y puede entrar con el usuario o el correo.
@@ -101,6 +115,8 @@ model Comensal {
   image String?
   createdAt DateTime
   updatedAt DateTime
+  accounts CredencialComensal[]
+  sessions SessionComensal[]
 }
 
 // Aquí Better Auth guarda cada sesión de SuperAdmin, por ejemplo la del PC y la del celular.
@@ -143,6 +159,206 @@ model VerificacionSuperAdmin {
   identifier String   // Sirve para encontrar la solicitud.
   value      String   // Guarda el dato asociado, por ejemplo el ID de la cuenta.
   expiresAt  DateTime // Hasta cuándo se puede usar la solicitud.
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
+}
+
+model CredencialAdmin {
+  id                    String   @id
+  accountId             String   @unique
+  providerId            String
+  userId                String
+  user                  Admin    @relation(fields: [userId], references: [id])
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model SessionAdmin {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Admin    @relation(fields: [userId], references: [id])
+}
+
+model VerificacionAdmin {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
+}
+
+model CredencialMesero {
+  id                    String   @id
+  accountId             String   @unique
+  providerId            String
+  userId                String
+  user                  Mesero   @relation(fields: [userId], references: [id])
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model SessionMesero {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Mesero   @relation(fields: [userId], references: [id])
+}
+
+model VerificacionMesero {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
+}
+
+model CredencialCocina {
+  id                    String   @id
+  accountId             String   @unique
+  providerId            String
+  userId                String
+  user                  Cocina   @relation(fields: [userId], references: [id])
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model SessionCocina {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Cocina   @relation(fields: [userId], references: [id])
+}
+
+model VerificacionCocina {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
+}
+
+model CredencialCajero {
+  id                    String   @id
+  accountId             String   @unique
+  providerId            String
+  userId                String
+  user                  Cajero   @relation(fields: [userId], references: [id])
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model SessionCajero {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Cajero   @relation(fields: [userId], references: [id])
+}
+
+model VerificacionCajero {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime
+  updatedAt  DateTime
+
+  @@index([identifier])
+}
+
+model CredencialComensal {
+  id                    String   @id
+  accountId             String   @unique
+  providerId            String
+  userId                String
+  user                  Comensal @relation(fields: [userId], references: [id])
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model SessionComensal {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      Comensal @relation(fields: [userId], references: [id])
+}
+
+model VerificacionComensal {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
   createdAt  DateTime
   updatedAt  DateTime
 

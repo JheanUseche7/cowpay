@@ -14,6 +14,7 @@ import {
   Users,
   UtensilsCrossed,
 } from "lucide-react";
+import { cerrarSesionAdmin } from "../../../server/auth/admin-actions";
 import styles from "../styles/AdminNav.module.css";
 
 
@@ -84,10 +85,10 @@ export function AdminNav() {
           >
             <Icono size={18} aria-hidden="true" />
             {texto}
-                      </Link>
+          </Link>
         ))}
 
-        {/* Parte de abajo: pasarela de pagos y cerrar sesión */}
+        {/* Pasarela de pagos al pie del menú */}
         <div className={styles.pie}>
           <div className={styles.pagos}>
             <p className={styles.pagosTitulo}>PAYMENTS POWERED BY</p>
@@ -96,16 +97,13 @@ export function AdminNav() {
               CowPay Gateway
             </p>
             <span className={styles.pagosEstado}>CONECTADO SECURE</span>
+            <form action={cerrarSesionAdmin}>
+              <button type="submit" className={styles.cerrarSesion}>
+                <LogOut size={18} aria-hidden="true" />
+                Cerrar sesión
+              </button>
+            </form>
           </div>
-
-          <Link
-            href="/admin/entrar"
-            className={styles.cerrarSesion}
-            onClick={cerrarMenu}
-          >
-            <LogOut size={18} aria-hidden="true" />
-            Cerrar sesión
-          </Link>
         </div>
       </div>
     </nav>

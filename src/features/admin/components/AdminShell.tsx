@@ -13,7 +13,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       <div className={styles.derecha}>
         <AdminTopbar />
-        <main className={styles.contenido}>{children}</main>
+        <main className={styles.contenido} tabIndex={0}>{children}</main>
       </div>
     </div>
   );

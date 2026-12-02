@@ -1,24 +1,27 @@
 import Image from "next/image";
 import styles from "../styles/AdminTopbar.module.css";
 import { Bell } from "lucide-react";
+import { obtenerIdentidadAdmin } from "../../../server/auth/admin";
 
 /* ---------- Barra superior: restaurante, notificaciones y usuario ---------- */
 
-export function AdminTopbar() {
+export async function AdminTopbar() {
+  const { nombreAdministrador, nombreRestaurante } = await obtenerIdentidadAdmin();
+
   return (
     <div className={styles.barra}>
       {/* Izquierda: restaurante */}
       <div className={styles.restaurante}>
         <Image
           src="/media/admin/arepique.jpeg"
-          alt="Arepique"
+          alt=""
           width={44}
           height={44}
           className={styles.foto}
         />
         <div>
-          <p className={styles.nombre}>Arepique</p>
-          <p className={styles.detalle}>Arepas & Picadas</p>
+          <p className={styles.nombre}>{nombreRestaurante}</p>
+          <p className={styles.detalle}>Restaurante</p>
         </div>
       </div>
 
@@ -29,14 +32,14 @@ export function AdminTopbar() {
       </button>
       <Image
         src="/media/admin/carlos.jpeg"
-        alt="Carlos Mendoza"
+        alt=""
         width={36}
         height={36}
         quality={100}
         className={styles.foto}
       />
         <div>
-          <p className={styles.nombre}>Carlos Mendoza</p>
+          <p className={styles.nombre}>{nombreAdministrador}</p>
           <p className={styles.detalle}>Administrador</p>
         </div>
       </div>
