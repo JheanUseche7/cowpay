@@ -17,6 +17,10 @@
 .pieAcceso {
   display: flex;
   margin-top: 8px;
+}
+
+.pieAcceso,
+.contenido > .crearCuenta {
   padding-inline-start: 6px;
 }
 
@@ -326,7 +330,7 @@
 
 .contenido > .crearCuenta {
   margin-top: 18px;
-  text-align: center;
+  text-align: start;
   font-size: 0.875rem;
 }
 
