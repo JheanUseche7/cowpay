@@ -1,19 +1,126 @@
 .page {
   display: grid;
-  grid-template-columns: 40% 60%;
-  min-height: 100dvh;
+  grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  min-height: 100svh;
+  background: #fff;
+  color: #202520;
 }
 
 .presentacion {
-  background-color: #f2f2f2;
-  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  padding-inline: clamp(28px, 4vw, 58px);
+  padding-block: clamp(60px, 12svh, 112px) clamp(48px, 10svh, 100px);
+  background: #f2f2f2;
+}
+
+.pieAcceso {
+  display: flex;
+  margin-top: 8px;
+  padding-inline-start: 6px;
+}
+
+.crearCuenta + .pieAcceso {
+  margin-top: -8px;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+.pieAcceso .volver {
+  color: #626c63;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-underline-offset: 3px;
+}
+
+.logo {
+  display: block;
+  width: 154px;
+  height: auto;
+  margin-top: 48px;
+}
+
+.descripcion {
+  max-width: 390px;
+  margin: auto 0;
+  padding: 52px 0;
+}
+
+.descripcion > h2 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.descripcion > p,
+.contenido > p {
+  margin: 10px 0 0;
+  color: #545d54;
+  line-height: 1.5;
+}
+
+.beneficios {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li,
+.iconoBeneficio {
+  display: flex;
+  align-items: center;
+}
+
+.beneficios li {
+  gap: 12px;
+}
+
+.iconoBeneficio {
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 9px;
+  background: #fff;
+  color: #2a662d;
+}
+
+.beneficios h3 {
+  margin: 0 0 3px;
+  font-size: 0.9375rem;
+}
+
+.beneficios p {
+  margin: 0;
+  color: #545d54;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .acceso {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px;
+  padding: 40px clamp(20px, 5vw, 72px);
 }
 
 .contenido {
@@ -21,108 +128,93 @@
   max-width: 440px;
 }
 
-.contenido > p {
-  color: rgba(0, 0, 0, 0.836);
-}
-
-.volver {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: fit-content;
-  margin-bottom: 40px;
-  color: inherit;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.volver svg {
-  transform: translateY(-1px);
-}
-
-.logo {
-  display: block;
-  width: 160px;
-  height: auto;
-  margin-bottom: 96px;
-}
-
-.beneficios {
-  list-style: none;
-  padding: 0;
-  margin: 32px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.beneficios h2 {
-  margin: 0 0 4px;
-  font-size: 16px;
-}
-
-.beneficios p {
+.contenido h1 {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
-.beneficios > li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.iconoBeneficio {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background-color: white;
+.contenido a:not(.volver) {
+  color: #246a27;
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
 .formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  gap: 15px;
   margin-top: 24px;
 }
 
 .campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--espacio-etiqueta, 6px);
 }
 
 .campo label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .entradaConIcono {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  background-color: white;
+  min-height: var(--altura-entrada, 46px);
+  padding: 0 12px;
+  gap: 9px;
+  border: 1px solid #929d92;
+  border-radius: 10px;
+  background: #fff;
 }
+
+.entradaConIcono:has(input:focus) {
+  outline: 2px solid var(--color-verde-para-los-botones);
+  outline-offset: -1px;
+}
+
 .entradaConIcono svg {
-  flex-shrink: 0;
-  color: #999;
+  flex: none;
+  color: #596459;
 }
+
 .entradaConIcono input {
-  width: 100%;
-  min-height: 0;
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--altura-entrada, 46px) - 2px);
   padding: 0;
   border: 0;
-  background-color: transparent;
+  outline: none;
+  background: transparent;
+  color: inherit;
   font: inherit;
+}
+
+.entradaConIcono input::placeholder {
+  color: #596459;
+}
+
+.entradaConIcono:has(.verClave) {
+  gap: 4px;
+  padding-right: 3px;
+}
+
+.verClave {
+  display: grid;
+  flex: 0 0 38px;
+  min-height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.verClave:hover {
+  background: #edf4ec;
 }
 
 .opciones {
@@ -130,52 +222,84 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  font-size: 0.875rem;
 }
 
 .recordarme {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 7px;
 }
 
 .recordarme input {
-  width: auto;
   margin: 0;
   accent-color: var(--color-verde-para-los-botones);
 }
 
-.recuperar {
-  color: blue;
-  font-size: 14px;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-.recuperar:hover {
-  text-decoration: underline;
+.botonEntrar,
+.botonGoogle {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
 }
 
 .botonEntrar {
-  width: 100%;
-  padding: 12px 16px;
   border: 0;
-  border-radius: 12px;
-  background-color: var(--color-verde-para-los-botones);
-  color: white;
-  font: inherit;
-  font-weight: 600;
+  background: var(--color-verde-para-los-botones);
+  color: #fff;
   cursor: pointer;
+}
+
+.botonEntrar:hover {
+  background: #216524;
+}
+
+.page :focus-visible:not(.entradaConIcono input),
+.contenido :focus-visible:not(.entradaConIcono input),
+.volver:focus-visible {
+  outline: 2px solid var(--color-verde-para-los-botones);
+  outline-offset: 3px;
+}
+
+.aviso,
+.error {
+  margin: 0;
+}
+
+.aviso:not(:empty),
+.error:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.aviso:not(:empty) {
+  background: #edf4ec;
+  color: #2f5231;
+}
+
+.error:not(:empty) {
+  background: #fff0ee;
+  color: #9c2019;
+}
+
+.aviso:empty,
+.error:empty {
+  position: absolute;
 }
 
 .separador {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 24px 0;
-  color: #999;
-  font-size: 14px;
+  margin: 15px 0;
+  color: #545d54;
+  font-size: 0.875rem;
 }
 
 .separador::before,
@@ -183,67 +307,169 @@
   content: "";
   height: 1px;
   flex: 1;
-  background-color: #e5e5e5;
+  background: #dedfda;
 }
 
 .botonGoogle {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  background-color: white;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  border: 1px solid #dedfda;
+  background: #fff;
+  color: #535d53;
 }
 
-.crearCuenta {
-  margin: 24px 0 0;
+.botonGoogle:disabled {
+  cursor: not-allowed;
+}
+
+.contenido > .crearCuenta {
+  margin-top: 18px;
   text-align: center;
-  font-size: 14px;
-  color: #60606a;
+  font-size: 0.875rem;
 }
 
-.crearCuenta a {
-  color: var(--color-verde-para-los-botones);
-  font-weight: 600;
-  text-decoration: none;
+.soloMovil {
+  display: none;
 }
 
-.crearCuenta a:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 1024px) {
+@media (width <= 960px) {
   .page {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-content: start;
   }
+
   .presentacion {
-    padding: 24px;
-    background-color: white;
+    --margen-acceso: clamp(20px, 5.5vw, 28px);
+    flex-direction: row;
+    align-items: center;
+    width: min(100%, 480px);
+    min-height: 60px;
+    justify-self: center;
+    padding: 10px var(--margen-acceso);
+    border-bottom: 1px solid #e4e9e2;
+    background: #fff;
   }
-  .presentacion > h2,
-  .presentacion > p,
-  .beneficios,
-  .ocultarParaMovil {
+
+  .descripcion,
+  .pieAcceso,
+  .soloEscritorio {
     display: none;
   }
-  .volver {
-    margin-bottom: 24px;
+
+  .soloMovil {
+    display: inline;
   }
 
   .logo {
-    width: 140px;
-    margin-bottom: 0;
+    width: 112px;
+    margin: 0;
   }
+
   .acceso {
-    padding: 32px 24px;
-    align-items: flex-start;
+    width: min(100%, 480px);
+    justify-self: center;
+    padding: 26px clamp(20px, 5.5vw, 28px) 28px;
+  }
+
+  .contenido h1 {
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+  }
+
+  .contenido > p {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .formulario {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .campo {
+    --altura-entrada: 48px;
+    --espacio-etiqueta: 6px;
+  }
+
+  .campo label {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .entradaConIcono input,
+  .botonEntrar,
+  .botonGoogle {
+    font-size: 1rem;
+  }
+
+  .entradaConIcono input,
+  .botonEntrar {
+    scroll-margin-block: 20px;
+  }
+
+  .verClave {
+    flex-basis: 44px;
+    min-height: 44px;
+  }
+
+  .opciones {
+    gap: 0 12px;
+  }
+
+  .recordarme,
+  .opciones a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .botonEntrar,
+  .botonGoogle {
+    min-height: 48px;
+  }
+
+  .separador {
+    margin-block: 10px;
+  }
+
+  .contenido > .crearCuenta {
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+
+  .crearCuenta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
+  .presentacion {
+    min-height: 48px;
+    padding-block: 8px;
+  }
+
+  .acceso {
+    padding-top: 16px;
+  }
+
+  .formulario {
+    gap: 10px;
+    margin-top: 16px;
+  }
+}
+
+@media (width > 960px) and (max-height: 740px) {
+  .presentacion {
+    padding-block: clamp(56px, 11svh, 82px) clamp(36px, 8svh, 60px);
+  }
+
+  .descripcion {
+    padding-block: 24px;
   }
 }

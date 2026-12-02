@@ -1,11 +1,15 @@
-import styles from "../styles/ResenasPage.module.css";
+import { MessageSquareText } from "lucide-react";
+import styles from "../styles/InicioComensalPage.module.css";
 
 export function ResenasPage() {
   return (
     <main className={styles.page}>
-      <h1>Mis reseñas</h1>
-      <p>Responsable: Oscar Rojas</p>
-      <p>Aquí mostraremos: mis reseñas</p>
+      <header className={styles.titulo}><h1>Mis reseñas</h1></header>
+      <section className={styles.tarjeta} aria-labelledby="titulo-resenas">
+        <MessageSquareText className={styles.icono} size={22} aria-hidden="true" />
+        <h2 id="titulo-resenas">Reseñas de tus visitas</h2>
+        <p>Las reseñas que escribas sobre tus visitas aparecerán aquí.</p>
+      </section>
     </main>
   );
 }

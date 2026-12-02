@@ -1,11 +1,15 @@
-import styles from "../styles/HistorialPage.module.css";
+import { ReceiptText } from "lucide-react";
+import styles from "../styles/InicioComensalPage.module.css";
 
 export function HistorialPage() {
   return (
     <main className={styles.page}>
-      <h1>Historial y acceso a recibo</h1>
-      <p>Responsable: Oscar Rojas</p>
-      <p>Aquí mostraremos: historial y acceso a recibo</p>
+      <header className={styles.titulo}><h1>Historial</h1></header>
+      <section className={styles.tarjeta} aria-labelledby="titulo-historial">
+        <ReceiptText className={styles.icono} size={22} aria-hidden="true" />
+        <h2 id="titulo-historial">Visitas y recibos</h2>
+        <p>Los recibos de tus visitas aparecerán aquí.</p>
+      </section>
     </main>
   );
 }

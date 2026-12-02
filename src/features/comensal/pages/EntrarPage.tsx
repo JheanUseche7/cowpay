@@ -1,126 +1,65 @@
-import styles from "../styles/EntrarPage.module.css";
+import { LockKeyhole, UserRound } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  QrCode,
-  Split,
-  ShieldCheck,
-  ArrowLeft,
-  Mail,
-  LockKeyhole,
-  Info,
-} from "lucide-react";
 import { GoogleIcon } from "../../../components/ui/GoogleIcon";
+import { CampoAcceso } from "../components/CampoAcceso";
+import { FormularioAcceso } from "../components/FormularioAcceso";
+import { PresentacionAcceso } from "../components/PresentacionAcceso";
+import styles from "../styles/EntrarPage.module.css";
 
 export function EntrarPage() {
   return (
     <main className={styles.page}>
-      <section className={styles.presentacion}>
-        <Link href="/" className={styles.volver}>
-          <ArrowLeft size={16} aria-hidden="true" strokeWidth={3} />
-          Volver
-        </Link>
-        <Image
-          src="/media/compartido/logo-cowpay-removebg.png"
-          alt="Cowpay"
-          width={953}
-          height={262}
-          loading="eager"
-          className={styles.logo}
-        />
-        <h1 className={styles.ocultarParaMovil}>
-          Pide, divide la cuenta y paga desde tu mesa.
-        </h1>
-        <p>
-          Cowpay conecta a los comensales con el restaurante sin filas, sin
-          esperar la cuenta y sin discutir quién pidió qué.
-        </p>
-        <ul className={styles.beneficios}>
-          <li>
-            <span className={styles.iconoBeneficio}>
-              <QrCode size={20} aria-hidden="true" />
-            </span>
-            <div>
-              <h2>Pide desde tu mesa</h2>
-              <p>Escaneas el QR, ves el menú y pides sin esperar al mesero.</p>
-            </div>
-          </li>
-          <li>
-            <span className={styles.iconoBeneficio}>
-              <Split size={20} aria-hidden="true" />
-            </span>
-            <div>
-              <h2>Divide la cuenta sin pelear</h2>
-              <p>
-                Cada quien paga lo que consumió. Las partes cuadran al peso.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className={styles.iconoBeneficio}>
-              <ShieldCheck size={20} aria-hidden="true" />
-            </span>
-            <div>
-              <h2>Tu reseña es anónima</h2>
-              <p>Solo puedes reseñar donde de verdad consumiste y pagaste.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.acceso}>
+      <PresentacionAcceso />
+      <section className={styles.acceso} aria-labelledby="titulo-login">
         <div className={styles.contenido}>
-          <h2>¡Bienvenido de vuelta!</h2>
-          <p>Entra para ver tus favoritos, tu historial y tus reseñas.</p>
-          <form className={styles.formulario}>
-            <div className={styles.campo}>
-              <label htmlFor="correo">Correo electrónico</label>
-              <div className={styles.entradaConIcono}>
-                <Mail size={18} aria-hidden="true" />
-                <input
-                  type="email"
-                  id="correo"
-                  name="correo"
-                  autoComplete="email"
-                  placeholder="tuemail@tudominio.com"
-                />
-              </div>
-            </div>
-            <div className={styles.campo}>
-              <label htmlFor="contraseña">Contraseña</label>
-              <div className={styles.entradaConIcono}>
-                <LockKeyhole size={18} aria-hidden="true" />
-                <input
-                  id="contraseña"
-                  name="contraseña"
-                  type="password"
-                  autoComplete="current-password"
-                  placeholder="Escribe tu contraseña"
-                />
-              </div>
-            </div>
+          <h1 id="titulo-login">
+            <span className={styles.soloEscritorio}>¡Bienvenido de vuelta!</span>
+            <span className={styles.soloMovil}>Iniciar sesión</span>
+          </h1>
+          <p className={styles.soloEscritorio}>Entra para ver tus favoritos, tu historial y tus reseñas.</p>
+          <FormularioAcceso boton="Entrar" mensajePendiente="El inicio de sesión aún está pendiente de conexión.">
+            <CampoAcceso
+              id="identificador"
+              name="identificador"
+              etiqueta="Correo electrónico o nombre de usuario"
+              type="text"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              placeholder="Escribe tu correo o usuario"
+              icono={<UserRound size={18} aria-hidden="true" />}
+            />
+            <CampoAcceso
+              id="clave"
+              name="password"
+              etiqueta="Contraseña"
+              type="password"
+              autoComplete="current-password"
+              enterKeyHint="go"
+              placeholder="Escribe tu contraseña"
+              icono={<LockKeyhole size={18} aria-hidden="true" />}
+              puedeMostrarClave
+            />
             <div className={styles.opciones}>
               <label className={styles.recordarme}>
                 <input type="checkbox" name="recordarme" />
                 <span>Recordarme</span>
               </label>
-              <Link href="/recuperar" className={styles.recuperar}>
-                ¿Olvidaste tu contraseña?
-              </Link>
+              <Link href="/recuperar">¿Olvidaste tu contraseña?</Link>
             </div>
-            <button type="button" className={styles.botonEntrar}>
-              Entrar
-            </button>
-          </form>
-          <div className={styles.separador}>
-            <span>o</span>
-          </div>
-          <button type="button" className={styles.botonGoogle}>
+          </FormularioAcceso>
+          <div className={styles.separador}><span>o</span></div>
+          <button type="button" className={styles.botonGoogle} disabled>
             <GoogleIcon />
             Continuar con Google
           </button>
           <p className={styles.crearCuenta}>
             ¿No tienes cuenta? <Link href="/registro">Crear cuenta gratis</Link>
           </p>
+          <footer className={styles.pieAcceso}>
+            <Link href="/" className={styles.volver}>Volver al inicio</Link>
+          </footer>
         </div>
       </section>
     </main>
