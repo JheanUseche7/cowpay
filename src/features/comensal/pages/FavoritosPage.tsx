@@ -1,11 +1,15 @@
-import styles from "../styles/FavoritosPage.module.css";
+import { Heart } from "lucide-react";
+import styles from "../styles/InicioComensalPage.module.css";
 
 export function FavoritosPage() {
   return (
     <main className={styles.page}>
-      <h1>Favoritos</h1>
-      <p>Responsable: Oscar Rojas</p>
-      <p>Aquí mostraremos: favoritos</p>
+      <header className={styles.titulo}><h1>Favoritos</h1></header>
+      <section className={styles.tarjeta} aria-labelledby="titulo-favoritos">
+        <Heart className={styles.icono} size={22} aria-hidden="true" />
+        <h2 id="titulo-favoritos">Restaurantes guardados</h2>
+        <p>Cuando guardes un restaurante, aparecerá aquí.</p>
+      </section>
     </main>
   );
 }
