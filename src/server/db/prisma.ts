@@ -2,13 +2,13 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./../../generated/prisma/client";
 
 function crearClientePrisma() {
-  const direcion = process.env.DATABASE_URL;
+  const direccion = process.env.DATABASE_URL;
 
-  if (!direcion) {
+  if (!direccion) {
     throw new Error("Falta DATABASE_URL en el archivo .env");
   }
 
-  const adapter = new PrismaPg({ connectionString: direcion });
+  const adapter = new PrismaPg({ connectionString: direccion });
   return new PrismaClient({ adapter });
 }
 

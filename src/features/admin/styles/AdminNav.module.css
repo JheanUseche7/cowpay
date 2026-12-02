@@ -39,7 +39,8 @@
   min-width: 0;
 }
 
-.enlaces a {
+.enlaces a,
+.cerrarSesion {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -50,7 +51,7 @@
   text-decoration: none;
 }
 
-.enlaces a:not(.activo):not(.cerrarSesion):hover {
+.enlaces a:not(.activo):hover {
   background: var(--borde);
 }
 
@@ -106,13 +107,35 @@
   font-weight: 700;
 }
 
-.enlaces .cerrarSesion {
+.cerrarSesion {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
   color: var(--rojo);
+  font-family: inherit;
   font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
-.enlaces .cerrarSesion:hover {
+.cerrarSesion:hover {
   background: var(--rojo-claro);
+}
+
+@media (max-height: 560px) {
+  .pie {
+    padding-top: 12px;
+  }
+
+  .pagos {
+    padding: 8px;
+  }
+
+  .enlaces a {
+    padding-block: 8px;
+  }
 }
 
 

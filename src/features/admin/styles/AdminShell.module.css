@@ -5,18 +5,23 @@
 .contenedor {
   display: grid;
   grid-template-columns: 240px 1fr;
-  min-height: 100vh;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
   background: #f8fafc;
 }
 
 .derecha {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
+  min-height: 0;
 }
 
 .contenido {
-  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #64748b transparent;
   padding: 24px;
 }
 
@@ -24,6 +29,7 @@
 @media (max-width: 767px) {
   .contenedor {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .contenido {

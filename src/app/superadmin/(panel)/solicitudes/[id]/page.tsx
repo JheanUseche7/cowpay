@@ -1,4 +1,4 @@
-import { SolicitudDetallePage } from "../../../../features/superadmin/pages/SolicitudDetallePage";
+import { SolicitudDetallePage } from "../../../../../features/superadmin/pages/SolicitudDetallePage";
 
 type PageProps = {
   params: Promise<{ id: string }>;

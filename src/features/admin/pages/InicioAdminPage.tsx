@@ -17,8 +17,6 @@ import styles from "../styles/InicioAdminPage.module.css";
    Datos de ejemplo (después vendrán de la base de datos)
    ========================================================= */
 
-const nombreAdministrador = "Juan";
-
 type Resumen = {
   titulo: string;
   valor: string;
@@ -82,14 +80,20 @@ const platosMasVendidos: PlatoVendido[] = [
     Pantalla: panel principal del administrador (/admin)
    ========================================================= */
 
-export function InicioAdminPage() {
+export function InicioAdminPage({
+  nombreAdministrador,
+  nombreRestaurante,
+}: {
+  nombreAdministrador: string;
+  nombreRestaurante: string;
+}) {
   return (
     <div className={styles.pagina}>
       {/* Saludo */}
       <header>
         <h1 className={styles.titulo}>Buen día {nombreAdministrador}</h1>
         <p className={styles.subtitulo}>
-          Aquí tienes el estado actual de Arepique y los cobros procesados con CowPay hoy.
+          Aquí tienes el estado actual de {nombreRestaurante} y los cobros procesados con CowPay hoy.
         </p>
       </header>
 

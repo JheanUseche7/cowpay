@@ -1,6 +1,6 @@
 # Base del backend de CowPay
 
-En `backEnd` dejé preparado el esquema de PostgreSQL, la primera migración y el archivo de conexión que va a usar nuestro servidor. Este es un punto para guardar el avance y abrir un PR. El siguiente bloque de trabajo será hacer funcionar el acceso de SuperAdmin y dejar un ejemplo para que todos podamos conectar las demás pantallas.
+En `backEnd` dejamos preparado el esquema de PostgreSQL, la primera migración y la conexión que usa nuestro servidor. Abajo conservamos cómo preparamos la base inicial. Para probar el login de SuperAdmin desde nuestros equipos, seguimos [la guía de la base compartida](#conectarnos-a-la-base-compartida-desde-cada-pc).
 
 ## Qué hice y cómo lo hice
 
@@ -28,7 +28,7 @@ Cada modelo guarda el correo real en `email`. Como `@unique` se aplica por tabla
 
 Ya definimos `SessionSuperAdmin`, `CredencialSuperAdmin` y `VerificacionSuperAdmin`. Son las tablas que Better Auth va a usar para las sesiones, la contraseña protegida y las solicitudes temporales. La regla de dos horas para la sesión de SuperAdmin se aplicará cuando configuremos Better Auth.
 
-## Punto donde paramos
+## Punto donde paramos antes de implementar el login
 
 - Ya probamos que Prisma llega a PostgreSQL con `SELECT 1;`, guardamos la primera migración y generamos el cliente.
 - Dejamos escrito el cliente compartido en `src/server/db/prisma.ts`. Su primera consulta desde la aplicación queda pendiente.
@@ -70,7 +70,59 @@ El commit guarda el avance en mi PC. El push sube `backEnd` a GitHub y `-u` vinc
 - **Mientras revisamos el PR**, Useche sigue con la landing. Samuel sigue con Mesero. Palma sigue con los accesos y paneles iniciales de Admin y SuperAdmin. Evanz sigue con Cocina y Caja. Cada uno trabaja en su rama y puede probar sus pantallas con datos de ejemplo.
 - **Cuando el PR entre a `main`**, actualizamos nuestras copias con el recorrido de [trabajo colaborativo](trabajo-colaborativo.md#5-empezar-una-tarea-nueva). Quien ya tiene una tarea en curso conserva su rama. Si necesita esta base en esa tarea, guarda su avance y sigue el paso de [recibir cambios del equipo en su rama](trabajo-colaborativo.md#6-continuar-mañana-con-la-misma-tarea).
 - **Para trabajar solo en pantallas**, cuando ya tengan esta base integrada ejecutamos `pnpm install` para recibir las nuevas dependencias, `pnpm exec prisma generate` para preparar el cliente local y `pnpm dev` para abrir la aplicación. Las pantallas con datos de ejemplo pueden avanzar sin arrancar PostgreSQL.
-- **Para probar el backend**, cada quien crea su base de desarrollo en su PC con `pnpm exec prisma dev --name cowpay` y copia a su propio `.env` las líneas `DATABASE_URL` y `SHADOW_DATABASE_URL` que aparezcan. En otra pestaña ejecuta `pnpm exec prisma migrate dev` para aplicar la migración compartida y `pnpm exec prisma generate` para generar el cliente. Los puertos salen en su propia terminal y la base local queda con sus propios datos.
-- **Para conectar accesos**, primero voy a probar SuperAdmin y dejar un ejemplo con los campos del formulario, cómo llamar al servidor, qué hacer con los errores y cómo comprobar la sesión. Después conectamos por separado Mesero (KAN-131), Admin y SuperAdmin (KAN-130), Cocina y Caja (KAN-132) y Comensal (KAN-133). Los responsables de las pantallas usan ese acuerdo y yo preparo las funciones compartidas de autenticación, sesiones y permisos.
+- **Para probar el backend en equipo**, usamos la misma base en Prisma Postgres y cada uno arranca CowPay en su PC. Seguimos [los pasos de conexión](#conectarnos-a-la-base-compartida-desde-cada-pc).
+- **Para conectar accesos y operaciones**, consultamos la [guía de backend para el equipo](backend-para-el-equipo.md) y el [ejemplo de Mesero](#login-de-mesero-como-ejemplo-para-el-equipo). Ahí vemos qué podemos reutilizar y qué falta conectar en cada área.
 
 En Jira seguimos separando pantalla, backend e integración. El PR de esta base sirve como evidencia de KAN-94. La prueba de login hará parte de KAN-95 y la conexión de cada área se sigue en su propia tarjeta.
+
+## Conectarnos a la base compartida desde cada PC
+
+Vamos a usar PostgreSQL en la nube para que todos veamos los mismos datos de prueba. Cada uno abre su copia de CowPay en su propio computador. Si uno crea un restaurante de prueba, los demás pueden verlo al recargar su copia de CowPay cuando la pantalla esté conectada a la base.
+
+### 1. Preparamos las dependencias y el cliente de Prisma
+
+Abrimos Warp en la raíz de `cowpay`, donde está `package.json`. Con los cambios del backend ya disponibles en nuestra copia, ejecutamos estos comandos en orden.
+
+```powershell
+pnpm install
+pnpm exec prisma generate
+```
+
+`pnpm install` instala las dependencias del proyecto. `pnpm exec` usa el Prisma instalado en CowPay y `prisma generate` prepara el cliente TypeScript para que nuestro código pueda consultar la base. Esperamos que ambos comandos terminen correctamente.
+
+### 2. Configuramos nuestro `.env`
+
+En esa misma terminal ejecutamos una vez el comando de Better Auth.
+
+```powershell
+pnpm dlx auth@latest secret
+```
+
+`pnpm dlx` descarga y ejecuta la herramienta de Better Auth para este comando. `secret` genera la clave que usa nuestra copia de CowPay para firmar las cookies de sesión. Copiamos el resultado en `BETTER_AUTH_SECRET`. Cada uno genera su propia clave y la guarda en su PC. [Comando `secret` de Better Auth](https://better-auth.com/docs/concepts/cli#secret)
+
+Creamos o abrimos el archivo `.env` en la raíz de `cowpay` y completamos estas líneas. Si ya teníamos una `DATABASE_URL` local, la comentamos con `#` para tener una sola `DATABASE_URL` activa.
+
+```dotenv
+DATABASE_URL="pega aquí la conexión de pruebas con pooling"
+BETTER_AUTH_URL="http://localhost:3000"
+BETTER_AUTH_SECRET="pega aquí tu clave recién generada"
+```
+
+- `DATABASE_URL` apunta a la base compartida de pruebas. Usamos la dirección de Prisma con **Connection pooling** encendido. Oscar nos comparte esa dirección por privado porque incluye una contraseña. [Conexión a Prisma Postgres](https://www.prisma.io/docs/postgres/database/connecting-to-your-database)
+- `BETTER_AUTH_URL` indica dónde abre CowPay en nuestro PC. Usamos `http://localhost:3000` si trabajamos en el puerto 3000. Si iniciamos Next.js en otro puerto, ponemos el que corresponde a nuestra copia.
+- `BETTER_AUTH_SECRET` es la clave que acabamos de generar en nuestro PC. Compartimos la plantilla de arriba y guardamos nuestro `.env` fuera de GitHub.
+
+### 3. Arrancamos CowPay y probamos el login
+
+Desde la raíz de `cowpay` ejecutamos `pnpm dev`. Este comando arranca el servidor local de Next.js. Si ya lo teníamos abierto cuando editamos `.env`, lo detenemos con `Ctrl+C` y lo volvemos a ejecutar para que lea los cambios. Abrimos `/superadmin/login` en la dirección que muestra Warp y entramos con nuestro propio correo y contraseña de SuperAdmin.
+
+Para esta prueba arrancamos solo `pnpm dev`. La base compartida ya tiene las tablas y las cuentas se preparan una vez en esa base. Para aplicar una migración nueva, Oscar usa la conexión directa en `DIRECT_URL`, que es la que lee primero [nuestra configuración de Prisma](../prisma7.config.ts). Conservamos `prisma/migrations` en GitHub para poder aplicar los mismos cambios en otros entornos.
+
+## Login de Mesero como ejemplo para el equipo
+
+Creamos la cuenta desde **Admin → Cuentas de personal**. Luego entramos con su correo y contraseña en `/mesero/login`.
+
+- Reutilizamos [la configuración del personal](../src/server/auth/personal.ts) para escoger las tablas y la cookie de cada cargo. [La ruta de Mesero](../src/app/api/auth/mesero/%5B...all%5D/route.ts) conecta esa configuración con la API.
+- En [el formulario de Mesero](../src/features/mesero/pages/EntrarPage.tsx), enviamos el correo y la contraseña a Better Auth con `signIn.email`.
+- Comprobamos la sesión en el servidor con [requerirSesionMesero](../src/server/auth/mesero.ts). Cuando conectemos operaciones con datos, usamos el `restauranteId` de esa sesión para acceder al restaurante correcto.
+- Al pulsar **Cerrar sesión**, [la acción del servidor](../src/server/auth/mesero-actions.ts) cierra la sesión de Mesero y vuelve a `/mesero/login`.

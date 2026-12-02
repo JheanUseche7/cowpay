@@ -1,5 +1,5 @@
 /* =========================================================
-    Login de administrador (/admin/entrar)
+    Login de administrador (/admin/login)
     Colores usados:
     morado #7c3aed (hover #6d28d9) | texto #111827
     texto suave #6b7280 | borde #e2e8f0 | fondo #f8fafc
@@ -82,6 +82,12 @@
 
 /* ---------- 5. Campos del formulario ---------- */
 
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .campo {
   display: flex;
   flex-direction: column;
@@ -108,16 +114,29 @@
 .boton {
   display: block;
   padding: 12px;
+  border: 0;
   border-radius: 8px;
   background: #7c3aed;
   color: #ffffff;
+  font: inherit;
   text-align: center;
   font-weight: 600;
-  text-decoration: none;
+  cursor: pointer;
 }
 
 .boton:hover {
   background: #6d28d9;
+}
+
+.boton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
 }
 
 .enlace {

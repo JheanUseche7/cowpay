@@ -28,7 +28,8 @@
   min-width: 0;
 }
 
-.enlaces a {
+.enlaces a,
+.cerrarSesion {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -40,7 +41,7 @@
   text-decoration: none;
 }
 
-.enlaces a:not(.activo):not(.cerrarSesion):hover {
+.enlaces a:not(.activo):hover {
   background: var(--color-agua-marina-active);
 }
 
@@ -71,9 +72,16 @@
   text-align: center;
 }
 
+.nombreRestaurante form {
+  width: 100%;
+}
+
 .nombreRestaurante .cerrarSesion {
+  border: 0;
   background: var(--color-rojo);
+  font-family: inherit;
   text-align: center;
+  cursor: pointer;
 }
 
 .nombreRestaurante .cerrarSesion:hover { background: var(--color-rojo-hover); }
@@ -185,7 +193,8 @@
     font-size: 30px;
     line-height: 1;
   }
-  .enlaces a { 
+  .enlaces a,
+  .cerrarSesion {
     flex: 0 0 auto;
     padding: 13px 14px;
     font-size: 16px;
@@ -205,7 +214,8 @@
     gap: 1.5px;
   }
 
-  .enlaces a {
+  .enlaces a,
+  .cerrarSesion {
     padding: clamp(6px, 1.05vh, 10.5px) 12px;
     font-size: clamp(19.5px, 1.875vw, 21px);
     line-height: 1.45;
