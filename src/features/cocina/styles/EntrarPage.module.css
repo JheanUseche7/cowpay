@@ -8,52 +8,99 @@
 .presentacion {
   display: flex;
   flex-direction: column;
-  padding: 40px 48px;
-  background-color: #f2f2f2;
+  padding-inline: clamp(28px, 4vw, 58px);
+  padding-block: clamp(40px, 8svh, 72px);
+  background-color: #1c1917;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(28, 25, 23, 0.3) 0%,
+      rgba(28, 25, 23, 0.6) 40%,
+      rgba(28, 25, 23, 0.92) 100%
+    ),
+    url("/media/cocina/cocina-imagen-login.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
 }
 
 .logo {
   display: block;
-  width: 130px;
+  width: 190px;
   height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
 .mensaje {
-  margin: auto 0;
+  max-width: 400px;
+  margin: auto 0 0;
+  padding-top: 48px;
 }
 
 .mensaje h1 {
-  margin: 0 0 12px;
-  font-size: 36px;
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Parte del título resaltada con el color de cocina */
+.acento {
+  color: #fb923c;
 }
 
 .mensaje > p {
-  max-width: 400px;
-  margin: 0;
+  margin: 10px 0 0;
   line-height: 1.5;
-  color: #374151;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .beneficios {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 24px 0 0;
+  display: grid;
+  gap: 18px;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
 }
 
 .beneficios li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.pie {
+.iconoBeneficio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 9px;
+  background-color: white;
+  color: #c2410c;
+}
+
+.iconoBeneficio svg {
+  stroke-width: 2.6;
+}
+
+.beneficios li:last-child .iconoBeneficio svg {
+  stroke-width: 3.4;
+}
+
+.beneficios h3 {
+  margin: 0 0 3px;
+  font-size: 0.9375rem;
+}
+
+.beneficios p {
   margin: 0;
-  font-size: 12px;
-  color: #9ca3af;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 /* Panel derecho */
@@ -69,9 +116,34 @@
   max-width: 420px;
 }
 
+/* Etiqueta pequeña sobre el título, como en la página de inicio */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #fff7ed;
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .contenido h2 {
   margin: 0;
-  font-size: 26px;
+  color: #1c1917;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* Palabra del título resaltada con el color de cocina */
+.acentoFormulario {
+  color: #c2410c;
 }
 
 .subtitulo {
@@ -94,25 +166,30 @@
 }
 
 .campo label {
+  color: #292524;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
-.etiquetaConEnlace {
+/* Fila con "Recordarme" a la izquierda y el enlace a la derecha */
+.opciones {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .recuperar {
   font-size: 13px;
   font-weight: 700;
-  color: var(--color-verde-para-los-botones);
-  text-decoration: none;
+  color: #c2410c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .recuperar:hover {
-  text-decoration: underline;
+  color: #9a3412;
 }
 
 .entradaConIcono {
@@ -138,7 +215,30 @@
 }
 
 .entradaConIcono:focus-within {
-  border-color: var(--color-verde-para-los-botones);
+  border-color: #c2410c;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+}
+
+.entradaConIcono:focus-within svg {
+  color: #c2410c;
+}
+
+/* Botón del ojo para mostrar u ocultar la contraseña */
+.botonOjo {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.entradaConIcono .botonOjo svg {
+  color: #c2410c;
+}
+
+.botonOjo:hover svg {
+  color: #9a3412;
 }
 
 .recordar {
@@ -149,7 +249,7 @@
 }
 
 .recordar input {
-  accent-color: var(--color-verde-para-los-botones);
+  accent-color: #c2410c;
 }
 
 .botonEntrar {
@@ -160,19 +260,21 @@
   padding: 14px;
   border: none;
   border-radius: 12px;
-  background-color: var(--color-verde-para-los-botones);
+  background-color: #c2410c;
   color: white;
   font: inherit;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.botonEntrar:hover {
-  filter: brightness(0.92);
+/* El hover solo aplica cuando el botón se puede usar */
+.botonEntrar:hover:not(:disabled) {
+  background-color: #9a3412;
 }
 
 .botonEntrar:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.7;
 }
 
@@ -222,12 +324,15 @@
     margin: 24px 0 0;
   }
 
+  .logo {
+    width: 150px;
+  }
+
   .mensaje h1 {
     font-size: 28px;
   }
 
-  .beneficios,
-  .pie {
+  .beneficios {
     display: none;
   }
 
