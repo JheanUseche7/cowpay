@@ -1,3 +1,7 @@
+.inicio {
+    container-type: inline-size;
+}
+
 .parrafo {
     margin-top: 0;
     color: #6b7280;
@@ -5,7 +9,7 @@
 
 .estadoMesas {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
     gap: 16px;
 }
 
@@ -124,6 +128,7 @@
 .barra {
     display: block;
     width: 28px;
+    max-width: 100%;
     max-height: 100%;
     border-radius: 7px 7px 0 0;
     background: #0d9488;
@@ -133,16 +138,12 @@
     color: #6b7280;
     font-size: 12px;
     font-weight: 600;
-    white-space: nowrap;
+    text-align: center;
 }
 
-@media (max-width: 760px) {
-    .estadoMesas {
-        grid-template-columns: 1fr;
-    }
-
+@container (max-width: 520px) {
     .resumenSemanal {
-        padding: 18px;
+        padding: clamp(12px, 4cqi, 18px);
     }
 
     .graficoSemanal {
@@ -154,6 +155,17 @@
     }
 
     .etiquetaDia {
-        font-size: 10px;
+        font-size: 11px;
+    }
+}
+
+@container (max-width: 360px) {
+    .encabezadoResumen {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .graficoSemanal {
+        gap: 4px;
     }
 }

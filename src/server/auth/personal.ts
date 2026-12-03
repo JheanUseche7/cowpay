@@ -5,14 +5,17 @@ import { prisma } from "../db/prisma";
 
 type ModeloPersonal = "Mesero" | "Cocina" | "Cajero";
 
+// Crea la configuracion de acceso que comparten Mesero, Cocina y Caja.
 function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
   return betterAuth({
     basePath: `/api/auth/${area}`,
     advanced: { cookiePrefix: `cowpay-${area}` },
+    // Conecta Better Auth con PostgreSQL por medio de Prisma.
     database: prismaAdapter(prisma, {
       provider: "postgresql",
       transaction: true,
     }),
+    // Indica la tabla de cuentas y el dato adicional que relaciona la cuenta con su restaurante.
     user: {
       modelName: modelo,
       additionalFields: {
@@ -23,6 +26,7 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
     session: { modelName: `Session${modelo}` },
     verification: { modelName: `Verificacion${modelo}` },
     emailAndPassword: { enabled: true, autoSignIn: false },
+    // Bloquea el registro publico y la edicion directa de datos desde estas rutas de Better Auth.
     disabledPaths: ["/sign-up/email", "/update-user"],
     plugins: [nextCookies()],
   });

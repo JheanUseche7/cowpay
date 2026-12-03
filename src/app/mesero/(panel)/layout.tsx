@@ -8,6 +8,7 @@ type MeseroLayoutProps = {
 };
 
 export default async function MeseroLayout({ children }: MeseroLayoutProps) {
+  // Si no hay sesion, la comprobacion redirige al login y el panel no se renderiza.
   await requerirSesionMesero();
 
   return (

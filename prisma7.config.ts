@@ -8,6 +8,7 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
+  // Esta direccion la usan los comandos de Prisma. Prefiere la conexion directa y usa DATABASE_URL como alternativa.
   datasource: {
     url: process.env.DIRECT_URL ?? process.env.DATABASE_URL,
     shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"],
