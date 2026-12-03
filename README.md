@@ -19,6 +19,7 @@ Vamos a construir el frontend de CowPay a partir de nuestro [diseño en Figma](h
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [Este README](README.md)                                        | Empezar, instalar las herramientas y entender cómo vamos a trabajar                                                      |
 | [Preparar la base](docs/preparar-base.md)                       | Crear manualmente nuestra única aplicación en la carpeta actual; lo hago yo una vez                                      |
+| [Backend para el equipo](docs/backend-para-el-equipo.md)        | Conectarnos a la base compartida, revisar qué funciona y seguir los ejemplos de cuentas y CRUD                            |
 | [Guía teórica y práctica](docs/guia-desde-cero.md)              | Aprender React, Next.js, componentes, CSS y navegación con ejercicios                                                    |
 | [Ejercicios prácticos](docs/ejercicios-practicos.md) | Practicar HTML, CSS, React, children y un PR en carpetas propias antes de desarrollar el módulo |
 | [Estado y recorrido de la base](docs/base-actual.md) | Entender las rutas creadas, layouts, styles, imágenes y cómo comenzar nuestra pantalla |

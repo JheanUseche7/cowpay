@@ -1,7 +1,145 @@
-.page {
-  padding: 24px;
+.pagina {
+  --altura-entrada: 46px;
+  --espacio-etiqueta: 9px;
 }
 
-.page h1 {
-  margin-top: 0;
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.acceso {
+  width: min(100%, 590px);
+  padding: 24px clamp(18px, 4vw, 42px);
+}
+
+.acceso .contenido {
+  max-width: none;
+}
+
+.contenido form {
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 15px;
+}
+
+.requisito {
+  margin: 5px 0 0;
+  color: #545d54;
+  font-size: 0.8125rem;
+}
+
+.terminos {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.terminos input {
+  margin: 4px 0 0;
+  accent-color: var(--color-verde-para-los-botones);
+}
+
+.terminos p {
+  margin: 0;
+  grid-column: 2;
+}
+
+.terminos input[aria-invalid="true"] {
+  box-shadow: 0 0 0 1px #b2342c;
+  border-radius: 3px;
+}
+
+.panel .separador {
+  margin: 10px 0;
+}
+
+.panel .botonGoogle {
+  background: #f8faf7;
+}
+
+.confirmacion {
+  display: grid;
+  gap: 14px;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid #d3e3d1;
+  border-radius: 16px;
+  background: #f2f7f1;
+}
+
+.confirmacion p {
+  margin: 0;
+  color: #435443;
+  line-height: 1.5;
+}
+
+.acceso .confirmacion h1[tabindex]:focus-visible {
+  outline: none;
+}
+
+.confirmacion a {
+  margin-top: 4px;
+}
+
+@media (width <= 960px) {
+  .acceso {
+    width: min(100%, 480px);
+    padding: 26px clamp(20px, 5.5vw, 28px) 28px;
+  }
+
+  .fila {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .contenido form {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .terminos input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+}
+
+@media (width <= 960px) and (max-height: 500px) and (orientation: landscape) {
+  .acceso {
+    padding-top: 16px;
+  }
+}
+
+@media (width > 960px) and (max-height: 740px) {
+  .pagina {
+    --altura-entrada: 40px;
+    --espacio-etiqueta: 8px;
+  }
+
+  .acceso {
+    padding-block: 16px;
+  }
+
+  .contenido form {
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .acceso .contenido > p {
+    margin-top: 7px;
+  }
+
+  .panel .separador {
+    margin: 6px 0;
+  }
 }

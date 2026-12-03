@@ -1,7 +1,8 @@
-.page {
-  padding: 24px;
+.enlace {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
 }
 
-.page h1 {
-  margin-top: 0;
+.accion {
+  margin-top: 20px;
 }

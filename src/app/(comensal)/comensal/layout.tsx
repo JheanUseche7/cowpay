@@ -1,0 +1,18 @@
+import type { ReactNode } from "react";
+import { BusquedaComensal } from "../../../features/comensal/components/BusquedaComensal";
+import { NavCuentaComensal } from "../../../features/comensal/components/NavCuentaComensal";
+import styles from "../../../features/comensal/styles/InicioComensalPage.module.css";
+import { requerirSesionComensal } from "../../../server/auth/comensal";
+
+export default async function Layout({ children }: { children: ReactNode }) {
+  const { user } = await requerirSesionComensal();
+
+  return (
+    <div className={styles.cuenta}>
+      <BusquedaComensal>
+        <NavCuentaComensal nombre={user.name} />
+        {children}
+      </BusquedaComensal>
+    </div>
+  );
+}

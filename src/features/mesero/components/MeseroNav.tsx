@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname} from "next/navigation"
+import { cerrarSesionMesero } from "../../../server/auth/mesero-actions";
 import styles from "../styles/MeseroNav.module.css";
 
 export function MeseroNav() {
@@ -64,9 +65,9 @@ export function MeseroNav() {
         ))}
         <div className={styles.nombreRestaurante}>
           <h2>Arepique<br /><span>Mesero</span></h2>
-          <Link className={styles.cerrarSesion} href="/mesero/login" onClick={cerrarMenu}>
-            Cerrar Sesión
-          </Link>
+          <form action={cerrarSesionMesero}>
+            <button type="submit" className={styles.cerrarSesion}>Cerrar sesión</button>
+          </form>
         </div>
       </div>
     </nav>

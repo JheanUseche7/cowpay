@@ -1,11 +1,55 @@
 import styles from "../styles/PersonalPage.module.css";
 
-export function PersonalPage() {
+export function PersonalPage({
+  crearPersonal,
+  resultado,
+}: {
+  crearPersonal: (datos: FormData) => Promise<void>;
+  resultado?: string;
+}) {
   return (
-    <main className={styles.page}>
-      <h1>Cuentas de personal y alta local</h1>
-      <p>Responsable: Santiago Diaz Palma</p>
-      <p>Aquí mostraremos: cuentas de personal y alta de ejemplo</p>
-    </main>
+    <section className={styles.page}>
+      <h1>Cuentas de personal</h1>
+
+      <form className={styles.formulario} action={crearPersonal}>
+        <label>
+          Nombre completo
+          <input name="nombre" autoComplete="off" required />
+        </label>
+
+        <label>
+          Correo electrónico
+          <input name="correo" type="email" autoComplete="off" required />
+        </label>
+
+        <label>
+          Cargo
+          <select name="cargo" defaultValue="" required>
+            <option value="" disabled>Selecciona un cargo</option>
+            <option value="mesero">Mesero</option>
+            <option value="cocina">Cocina</option>
+            <option value="caja">Cajero</option>
+          </select>
+        </label>
+
+        <label>
+          Contraseña inicial
+          <input
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            maxLength={128}
+            required
+          />
+        </label>
+
+        <button type="submit">Crear cuenta</button>
+      </form>
+
+      {resultado === "creado" && <p role="status">Cuenta creada.</p>}
+      {resultado === "campos" && <p role="alert">Revisa los campos del formulario.</p>}
+      {resultado === "error" && <p role="alert">No se pudo crear la cuenta. Revisa el correo e intenta de nuevo.</p>}
+    </section>
   );
 }

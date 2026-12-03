@@ -45,13 +45,12 @@ git add .
 git commit -m "comentarios de los cambios"
 git push -u origin nombre-de-la-rama
 
-
 ### ¿Cómo actualizar el fork?
 
-git switch main
-git pull --ff-only upstream main
-git push origin main
+git switch main <br>
+git pull --ff-only upstream main <br>
+git push origin main <br>
 
-git switch main cambia a la rama main de su computador.
-git pull --ff-only upstream main trae la main del equipo a su computador. --ff-only detiene el comando si Git tendría que combinar historiales.
+git switch main cambia a la rama main de su computador. <br>
+git pull --ff-only upstream main trae la main del equipo a su computador. --ff-only detiene el comando si Git tendría que combinar historiales. <br>
 git push origin main sube esa main actualizada a su fork. Después de esto, pueden saltarse el botón Sync fork.
