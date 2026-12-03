@@ -1,7 +1,7 @@
 import { ArrowRight, Search } from "lucide-react";
-import styles from  "../components/styles/PasosParaUsarCowpay.module.css";
+import styles from "../styles/InicioPublicoPage.module.css";
 import PasosParaUsarCowpay from "../components/PasosParaUsarCowpay";
-import stylesPasos from "../components/PasosParaUsarCowpay";
+import stylesPasos from "../components/styles/PasosParaUsarCowpay.module.css";
 
 export function InicioPublicoPage() {
   return (
