@@ -1,23 +1,50 @@
+"use client";
+
 import { LockKeyhole, UserRound } from "lucide-react";
 import Link from "next/link";
-import { GoogleIcon } from "../../../components/ui/GoogleIcon";
+import { authComensalClient } from "../auth-client";
+import { BotonGoogle } from "../components/BotonGoogle";
 import { CampoAcceso } from "../components/CampoAcceso";
 import { FormularioAcceso } from "../components/FormularioAcceso";
 import { PresentacionAcceso } from "../components/PresentacionAcceso";
 import styles from "../styles/EntrarPage.module.css";
 
-export function EntrarPage() {
+async function iniciarSesion(datos: FormData) {
+  const identificador = String(datos.get("identificador") ?? "").trim().toLowerCase();
+  const password = String(datos.get("password") ?? "");
+  const rememberMe = datos.has("recordarme");
+  const opciones = { signal: AbortSignal.timeout(25_000) };
+
+  if (!identificador) return "Escribe tu correo electrónico o nombre de usuario.";
+
+  const { error } = identificador.includes("@")
+    ? await authComensalClient.signIn.email({ email: identificador, password, rememberMe }, opciones)
+    : await authComensalClient.signIn.username({ username: identificador, password, rememberMe }, opciones);
+
+  if (!error) return null;
+  if (error.status === 429) return "Has hecho varios intentos. Espera un momento y vuelve a intentarlo.";
+  if (error.status >= 500) return "No pudimos iniciar sesión. Inténtalo de nuevo en un momento.";
+
+  return "El correo, el usuario o la contraseña son incorrectos.";
+}
+
+export function EntrarPage({ googleHabilitado, errorGoogle }: { googleHabilitado: boolean; errorGoogle?: string }) {
   return (
     <main className={styles.page}>
       <PresentacionAcceso />
       <section className={styles.acceso} aria-labelledby="titulo-login">
-        <div className={styles.contenido}>
+        <div className={`${styles.contenido} ${styles.contenidoLogin}`}>
           <h1 id="titulo-login">
             <span className={styles.soloEscritorio}>¡Bienvenido de vuelta!</span>
             <span className={styles.soloMovil}>Iniciar sesión</span>
           </h1>
           <p className={styles.soloEscritorio}>Entra para ver tus favoritos, tu historial y tus reseñas.</p>
-          <FormularioAcceso boton="Entrar" mensajePendiente="El inicio de sesión aún está pendiente de conexión.">
+          <FormularioAcceso
+            boton="Entrar"
+            textoEnviando="Iniciando sesión…"
+            alEnviar={iniciarSesion}
+            alCompletar={() => window.location.replace("/comensal")}
+          >
             <CampoAcceso
               id="identificador"
               name="identificador"
@@ -50,10 +77,12 @@ export function EntrarPage() {
             </div>
           </FormularioAcceso>
           <div className={styles.separador}><span>o</span></div>
-          <button type="button" className={styles.botonGoogle} disabled>
-            <GoogleIcon />
-            Continuar con Google
-          </button>
+          <BotonGoogle habilitado={googleHabilitado} errorGoogle={errorGoogle} />
+          {googleHabilitado && (
+            <p className={styles.avisoGoogle}>
+              Al crear una cuenta con Google, aceptas los <Link href="/legal/terminos">términos de servicio</Link> y la <Link href="/legal/privacidad">política de privacidad</Link>.
+            </p>
+          )}
           <p className={styles.crearCuenta}>
             ¿No tienes cuenta? <Link href="/registro">Crear cuenta gratis</Link>
           </p>
