@@ -1,6 +1,7 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
+import { CircleAlert, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
@@ -18,17 +19,38 @@ type CampoFormularioProps = {
 };
 
 function CampoFormulario({ id, etiqueta, tipo, valorEjemplo }: CampoFormularioProps) {
+  const [claveVisible, setClaveVisible] = useState(false);
+  const esClave = tipo === "password";
+  const Icono = esClave ? LockKeyhole : Mail;
+  const IconoVisibilidad = claveVisible ? EyeOff : Eye;
+
   return (
     <div className={styles.campo}>
       <label htmlFor={id}>{etiqueta}</label>
-      <input
-        id={id}
-        name={id}
-        type={tipo}
-        placeholder={valorEjemplo}
-        autoComplete={tipo === "email" ? "username" : "current-password"}
-        required
-      />
+      <div className={styles.entrada}>
+        <Icono size={18} aria-hidden="true" className={styles.iconoCampo} />
+        <input
+          id={id}
+          name={id}
+          type={esClave && claveVisible ? "text" : tipo}
+          placeholder={valorEjemplo}
+          autoComplete={esClave ? "current-password" : "username"}
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+        />
+        {esClave && (
+          <button
+            type="button"
+            className={styles.visibilidad}
+            aria-label={claveVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+            aria-controls={id}
+            onClick={() => setClaveVisible((visible) => !visible)}
+          >
+            <IconoVisibilidad size={20} aria-hidden="true" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -78,7 +100,6 @@ export function EntrarPage() {
       {/* Columna derecha: tarjeta de inicio de sesión */}
       <section className={styles.lado}>
         <div className={styles.tarjeta}>
-          {/* Cabecera */}
           <Image
             src="/media/compartido/logo-cowpay-removebg.png"
             alt="CowPay"
@@ -86,28 +107,33 @@ export function EntrarPage() {
             height={33}
             className={styles.logo}
           />
-          <h1 className={styles.titulo}>Iniciar Sesión</h1>
+          <h1 className={styles.titulo}>Iniciar sesión</h1>
           <p className={styles.subtitulo}>
-            Accede al sistema de administración general
+            Accede al panel de tu restaurante.
           </p>
 
           <form className={styles.formulario} method="post" onSubmit={iniciarSesion}>
             <CampoFormulario
               id="correo"
-              etiqueta="Correo Electrónico"
+              etiqueta="Correo electrónico"
               tipo="email"
-              valorEjemplo="admin@cowpay.com"
+              valorEjemplo="admin@ejemplo.com"
             />
             <CampoFormulario
               id="clave"
               etiqueta="Contraseña"
               tipo="password"
-              valorEjemplo="********"
+              valorEjemplo="Escribe tu contraseña"
             />
+            {mensaje && (
+              <p className={styles.error} role="alert">
+                <CircleAlert size={18} aria-hidden="true" />
+                {mensaje}
+              </p>
+            )}
             <button type="submit" className={styles.boton} disabled={enviando}>
-              {enviando ? "Iniciando sesión..." : "Iniciar sesión"}
+              {enviando ? "Iniciando sesión…" : "Iniciar sesión"}
             </button>
-            {mensaje && <p className={styles.error} role="alert">{mensaje}</p>}
           </form>
           <Link href="/admin/recuperar" className={styles.enlace}>
             ¿Olvidaste tu contraseña?
