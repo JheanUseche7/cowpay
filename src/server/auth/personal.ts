@@ -9,6 +9,7 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
   return betterAuth({
     basePath: `/api/auth/${area}`,
     advanced: { cookiePrefix: `cowpay-${area}` },
+    // Conecta Better Auth con PostgreSQL por medio de Prisma.
     database: prismaAdapter(prisma, {
       provider: "postgresql",
       transaction: true,
