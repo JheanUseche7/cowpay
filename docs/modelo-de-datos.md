@@ -120,9 +120,9 @@ Para esta prueba arrancamos solo `pnpm dev`. La base compartida ya tiene las tab
 
 ## Login de Mesero como ejemplo para el equipo
 
-Creamos la cuenta desde **Admin → Cuentas de personal**. Luego entramos con su correo y contraseña en `/mesero/login`.
+Creamos la cuenta desde **Admin → Cuentas de personal**. En esa misma pantalla abrimos el enlace de acceso del restaurante, elegimos **Mesero** y entramos con el correo y la contraseña de esa cuenta.
 
 - Reutilizamos [la configuración del personal](../src/server/auth/personal.ts) para escoger las tablas y la cookie de cada cargo. [La ruta de Mesero](../src/app/api/auth/mesero/%5B...all%5D/route.ts) conecta esa configuración con la API.
 - En [el formulario de Mesero](../src/features/mesero/pages/EntrarPage.tsx), enviamos el correo y la contraseña a Better Auth con `signIn.email`.
 - Comprobamos la sesión en el servidor con [requerirSesionMesero](../src/server/auth/mesero.ts). Cuando conectemos operaciones con datos, usamos el `restauranteId` de esa sesión para acceder al restaurante correcto.
-- Al pulsar **Cerrar sesión**, [la acción del servidor](../src/server/auth/mesero-actions.ts) cierra la sesión de Mesero y vuelve a `/mesero/login`.
+- Al pulsar **Cerrar sesión**, [la acción del servidor](../src/server/auth/mesero-actions.ts) cierra la sesión de Mesero y vuelve al formulario de acceso del mismo restaurante.

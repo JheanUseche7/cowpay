@@ -21,7 +21,7 @@ enum EstadoRestaurante {
 model Restaurante {
   id String @id @default(uuid())
   nombre String // Guardamos el NIT como texto para conservar su formato.
-  nit String
+  nit String 
   logoUrl String? // Estas listas se consultan usando el restauranteId de cada cuenta.
   estado EstadoRestaurante @default(ACTIVO)
   admins Admin[]
@@ -43,7 +43,7 @@ model SuperAdmin {
   accounts CredencialSuperAdmin[]
   // sessions son los accesos abiertos y accounts son los métodos para entrar.
 }
-
+        
 // SuperAdmin crea esta cuenta para que administre un restaurante.
 model Admin {
   id String @id
@@ -64,7 +64,7 @@ model Admin {
 model Mesero {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -73,13 +73,15 @@ model Mesero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialMesero[]
   sessions SessionMesero[]
+
+  @@unique([restauranteId, email])
 }
 
 // Cuenta que crea el admin para alguien de cocina de su restaurante.
 model Cocina {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -88,13 +90,15 @@ model Cocina {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCocina[]
   sessions SessionCocina[]
+
+  @@unique([restauranteId, email])
 }
 
 // Cuenta que crea el admin para alguien de caja de su restaurante.
 model Cajero {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -103,6 +107,8 @@ model Cajero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCajero[]
   sessions SessionCajero[]
+
+  @@unique([restauranteId, email])
 }
 
 // El comensal se registra por su cuenta y puede entrar con el usuario o el correo.
