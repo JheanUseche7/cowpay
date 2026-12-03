@@ -1,4 +1,4 @@
-import { CuentaDetallePage } from "../../../../features/caja/pages/CuentaDetallePage";
+import { CuentaDetallePage } from "../../../../../features/caja/pages/CuentaDetallePage";
 
 type PageProps = {
   params: Promise<{ id: string }>;

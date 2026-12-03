@@ -213,7 +213,7 @@ export default function Page() {
         <p>Responsable: Santiago Evanz</p>
         <ul>
           <li>
-            <Link href="/caja/entrar">/caja/entrar</Link>
+            <Link href="/caja/login">/caja/login</Link>
           </li>
           <li>
             <Link href="/caja/abrir">/caja/abrir</Link>
