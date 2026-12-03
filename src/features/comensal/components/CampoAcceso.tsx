@@ -3,6 +3,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import styles from "../styles/EntrarPage.module.css";
+import { AvisoCampo, useErrorCampo } from "./FormularioAcceso";
 
 type CampoAccesoProps = ComponentPropsWithoutRef<"input"> & {
   id: string;
@@ -13,13 +14,21 @@ type CampoAccesoProps = ComponentPropsWithoutRef<"input"> & {
 
 export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input }: CampoAccesoProps) {
   const [claveVisible, setClaveVisible] = useState(false);
+  const error = useErrorCampo(input.id);
+  const descripcion = [input["aria-describedby"], error && `${input.id}-error`].filter(Boolean).join(" ");
 
   return (
     <div className={styles.campo}>
       <label htmlFor={input.id}>{etiqueta}</label>
       <div className={styles.entradaConIcono}>
         {icono}
-        <input {...input} type={claveVisible ? "text" : type} required />
+        <input
+          {...input}
+          type={claveVisible ? "text" : type}
+          aria-invalid={error ? true : input["aria-invalid"]}
+          aria-describedby={descripcion || undefined}
+          required
+        />
         {puedeMostrarClave && (
           <button
             type="button"
@@ -32,6 +41,7 @@ export function CampoAcceso({ etiqueta, icono, puedeMostrarClave, type, ...input
           </button>
         )}
       </div>
+      {error && <AvisoCampo campo={input.id} mensaje={error} />}
     </div>
   );
 }

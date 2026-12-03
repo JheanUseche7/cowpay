@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { PersonalPage } from "../../../../features/admin/pages/PersonalPage";
 import { requerirSesionAdmin } from "../../../../server/auth/admin";
-import { accesosPersonal } from "../../../../server/auth/personal";
+import { accesosPersonal, conRestauranteDePersonal } from "../../../../server/auth/personal";
 
 async function crearPersonal(datos: FormData) {
   "use server";
@@ -22,24 +22,32 @@ async function crearPersonal(datos: FormData) {
     redirect("/admin/personal?alta=campos");
   }
 
-  const { auth, buscarCuenta } = accesosPersonal[cargo];
+  const { auth, buscarPorCorreo } = accesosPersonal[cargo];
+  const email = correo.trim().toLowerCase();
   let resultado = "error";
 
   try {
-    const { user: cuenta } = await auth.api.signUpEmail({
-      body: {
-        name: nombre.trim(),
-        email: correo.trim().toLowerCase(),
-        password,
-        restauranteId,
-      },
-    });
+    if (await buscarPorCorreo(email, restauranteId)) {
+      resultado = "correo-ocupado";
+    } else {
+      const alta = await conRestauranteDePersonal(restauranteId, () => auth.api.signUpEmail({
+        body: {
+          name: nombre.trim(),
+          email,
+          password,
+          restauranteId,
+        },
+      })).catch(() => null);
 
-    // Better Auth puede devolver una respuesta de alta para un correo repetido.
-    if (await buscarCuenta(cuenta.id, restauranteId)) {
-      resultado = "creado";
+      // Better Auth puede devolver un usuario ficticio si otra alta ganó la carrera.
+      const cuenta = await buscarPorCorreo(email, restauranteId);
+      if (cuenta) resultado = cuenta.id === alta?.user.id ? "creado" : "correo-ocupado";
     }
   } catch {
+    resultado = "error";
+  }
+
+  if (resultado === "error") {
     console.error("No se pudo crear la cuenta de personal.");
   }
 
@@ -51,8 +59,8 @@ export default async function Page({
 }: {
   searchParams: Promise<{ alta?: string }>;
 }) {
-  await requerirSesionAdmin();
+  const { user } = await requerirSesionAdmin();
   const { alta } = await searchParams;
 
-  return <PersonalPage crearPersonal={crearPersonal} resultado={alta} />;
+  return <PersonalPage crearPersonal={crearPersonal} resultado={alta} enlacePersonal={`/personal/${encodeURIComponent(user.restauranteId)}`} />;
 }

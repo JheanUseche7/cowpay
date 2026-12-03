@@ -1,7 +1,137 @@
 .page {
-  padding: 24px;
+  display: flex;
+  justify-content: center;
+  padding: 48px 24px;
 }
 
-.page h1 {
-  margin-top: 0;
+.tarjeta {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.encabezado {
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.encabezado p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.entradaPesos,
+.campo select {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.entradaPesos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.entradaPesos span {
+  color: #6b7280;
+}
+
+.entradaPesos input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font: inherit;
+}
+
+.entradaPesos:focus-within,
+.campo select:focus {
+  border-color: var(--color-verde-para-los-botones);
+  outline: none;
+}
+
+.campo select {
+  padding: 12px;
+  font: inherit;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.aviso svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-verde-para-los-botones);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover {
+  filter: brightness(0.92);
+}
+
+.cajero {
+  margin: 20px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 16px;
+  }
+
+  .tarjeta {
+    padding: 24px 20px;
+  }
 }

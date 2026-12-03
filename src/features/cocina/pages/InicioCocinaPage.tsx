@@ -1,20 +1,155 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Ban, CircleCheck, CookingPot, Info, ShoppingBag } from "lucide-react";
+import { TarjetaPedido } from "../components/TarjetaPedido";
+import {
+  MINUTOS_LIMITE,
+  pedidosEjemplo,
+  resumenTurnoEjemplo,
+  type EstadoPedido,
+} from "../datosEjemplo";
 import styles from "../styles/InicioCocinaPage.module.css";
 
-const columnas = ["Pedidos recibidos", "En preparación", "Listo para entregar"];
+const columnas: {
+  estado: EstadoPedido;
+  titulo: string;
+  vacio: { titulo: string; texto: string; icono: typeof CookingPot };
+}[] = [
+  {
+    estado: "recibido",
+    titulo: "Pedidos recibidos",
+    vacio: {
+      titulo: "No hay pedidos nuevos",
+      texto: "Cuando una mesa envíe su pedido, aparece aquí de una vez.",
+      icono: CircleCheck,
+    },
+  },
+  {
+    estado: "preparacion",
+    titulo: "En preparación",
+    vacio: {
+      titulo: "Cocina al día",
+      texto: "Nada en preparación en este momento.",
+      icono: CookingPot,
+    },
+  },
+  {
+    estado: "listo",
+    titulo: "Listo para entregar",
+    vacio: {
+      titulo: "Todo entregado",
+      texto: "No hay platos esperando al mesero.",
+      icono: ShoppingBag,
+    },
+  },
+];
+
+// Estado al que pasa cada pedido cuando se pulsa su botón.
+const siguienteEstado: Record<EstadoPedido, EstadoPedido | null> = {
+  recibido: "preparacion",
+  preparacion: "listo",
+  listo: null,
+};
 
 export function InicioCocinaPage() {
+  // Demostración: los cambios viven en esta pantalla y no se guardan.
+  const [pedidos, setPedidos] = useState(pedidosEjemplo);
+  const [entregados, setEntregados] = useState(0);
+
+  function avanzarPedido(id: number) {
+    const pedido = pedidos.find((p) => p.id === id);
+    if (!pedido) return;
+
+    const nuevoEstado = siguienteEstado[pedido.estado];
+
+    if (nuevoEstado === null) {
+      setPedidos(pedidos.filter((p) => p.id !== id));
+      setEntregados(entregados + 1);
+      return;
+    }
+
+    setPedidos(
+      pedidos.map((p) => (p.id === id ? { ...p, estado: nuevoEstado } : p)),
+    );
+  }
+
+  const activos = pedidos.filter((p) => p.estado !== "listo");
+  const pasados = activos.filter((p) => p.minutos >= MINUTOS_LIMITE);
+
   return (
     <main className={styles.page}>
       <h1 className={styles.oculto}>Tablero de pedidos</h1>
 
+      <section className={styles.resumen} aria-label="Resumen del turno">
+        <dl className={styles.contadores}>
+          <div>
+            <dt>Pedidos activos</dt>
+            <dd>{activos.length}</dd>
+          </div>
+          <div>
+            <dt>Tiempo promedio hoy</dt>
+            <dd>{resumenTurnoEjemplo.tiempoPromedio}</dd>
+          </div>
+          <div>
+            <dt>Pasados de tiempo</dt>
+            <dd className={pasados.length > 0 ? styles.alerta : undefined}>
+              {pasados.length}
+            </dd>
+          </div>
+          <div>
+            <dt>Atendidos en el turno</dt>
+            <dd>{resumenTurnoEjemplo.atendidosEnTurno + entregados}</dd>
+          </div>
+        </dl>
+
+        <Link href="/cocina/menu" className={styles.agotados}>
+          <Ban size={16} aria-hidden="true" />
+          Marcar agotados
+        </Link>
+      </section>
+
       <div className={styles.tablero}>
-        {columnas.map((titulo) => (
-          <section key={titulo} className={styles.columna}>
-            <h2>{titulo}</h2>
-            {/* KAN-62: aquí van las tarjetas de pedido */}
-          </section>
-        ))}
+        {columnas.map((columna) => {
+          const enColumna = pedidos.filter((p) => p.estado === columna.estado);
+          const IconoVacio = columna.vacio.icono;
+
+          return (
+            <section key={columna.estado} className={styles.columna}>
+              <h2>
+                {columna.titulo}
+                <span className={styles.cantidad}>{enColumna.length}</span>
+              </h2>
+
+              {enColumna.length === 0 ? (
+                <div className={styles.vacio}>
+                  <span className={styles.iconoVacio}>
+                    <IconoVacio size={22} aria-hidden="true" />
+                  </span>
+                  <p className={styles.vacioTitulo}>{columna.vacio.titulo}</p>
+                  <p>{columna.vacio.texto}</p>
+                </div>
+              ) : (
+                enColumna.map((pedido) => (
+                  <TarjetaPedido
+                    key={pedido.id}
+                    pedido={pedido}
+                    onAvanzar={avanzarPedido}
+                  />
+                ))
+              )}
+            </section>
+          );
+        })}
       </div>
+
+      <p className={styles.nota}>
+        <Info size={16} aria-hidden="true" />
+        Pedidos de demostración: los cambios de estado se reinician al recargar
+        la página. La actualización en tiempo real llega con el backend de
+        pedidos.
+      </p>
     </main>
   );
 }

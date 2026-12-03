@@ -239,7 +239,7 @@ Este inventario corresponde a los archivos preparados el 20 de noviembre. La rut
 | `/caja/abrir` | `src/features/caja/pages/AbrirCajaPage.tsx` |
 | `/caja/cuentas/[id]` | `src/features/caja/pages/CuentaDetallePage.tsx` |
 | `/caja/cuentas` | `src/features/caja/pages/CuentasPage.tsx` |
-| `/caja/entrar` | `src/features/caja/pages/EntrarPage.tsx` |
+| `/caja/login` | `src/features/caja/pages/EntrarPage.tsx` |
 | `/caja/historial` | `src/features/caja/pages/HistorialPage.tsx` |
 | `/caja` | `src/features/caja/pages/InicioCajaPage.tsx` |
 | `/caja/perfil` | `src/features/caja/pages/PerfilPage.tsx` |

@@ -5,12 +5,13 @@ import { CircleAlert, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
+import type { RestauranteDeAcceso } from "../../../server/auth/acceso-restaurante";
 import styles from "../styles/EntrarPage.module.css";
 
 // Cliente del navegador: envia las solicitudes de acceso al backend de Mesero.
 const auth = createAuthClient({ basePath: "/api/auth/mesero" });
 
-export function EntrarPage() {
+export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso | null }) {
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [mostrarClave, setMostrarClave] = useState(false);
@@ -18,6 +19,7 @@ export function EntrarPage() {
   // Lee el formulario y pide al servidor que compruebe el correo y la clave.
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (!restaurante) return;
 
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
@@ -27,8 +29,9 @@ export function EntrarPage() {
     setEnviando(true);
 
     try {
-      // El navegador manda las credenciales a la API. La comprobacion real ocurre en el servidor.
-      const { error } = await auth.signIn.email({ email, password });
+      const { error } = await auth.signIn.email({ email, password }, {
+        headers: { "x-cowpay-restaurante": restaurante.id },
+      });
 
       if (error) {
         setMensaje(
@@ -61,6 +64,7 @@ export function EntrarPage() {
               height={100}
             />
             <h1 id="titulo-mesero">Acceso de mesero</h1>
+            <p>{restaurante ? restaurante.nombre : "Pide a tu administrador el enlace de acceso de tu restaurante."}</p>
             <p>
               Inicia sesión con tu correo y contraseña para empezar el turno.
             </p>
@@ -126,7 +130,7 @@ export function EntrarPage() {
                 </>
               )}
             </div>
-            <button className={styles.boton} type="submit" disabled={enviando}>
+            <button className={styles.boton} type="submit" disabled={enviando || !restaurante}>
               {enviando ? "Iniciando sesión…" : "Iniciar sesión"}
             </button>
             <span className={styles.soloLectores} role="status">

@@ -37,21 +37,27 @@
 }
 
 .terminos {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
   font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .terminos input {
-  flex: none;
   margin: 4px 0 0;
   accent-color: var(--color-verde-para-los-botones);
 }
 
 .terminos p {
   margin: 0;
+  grid-column: 2;
+}
+
+.terminos input[aria-invalid="true"] {
+  box-shadow: 0 0 0 1px #b2342c;
+  border-radius: 3px;
 }
 
 .panel .separador {
@@ -60,6 +66,29 @@
 
 .panel .botonGoogle {
   background: #f8faf7;
+}
+
+.confirmacion {
+  display: grid;
+  gap: 14px;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid #d3e3d1;
+  border-radius: 16px;
+  background: #f2f7f1;
+}
+
+.confirmacion p {
+  margin: 0;
+  color: #435443;
+  line-height: 1.5;
+}
+
+.acceso .confirmacion h1[tabindex]:focus-visible {
+  outline: none;
+}
+
+.confirmacion a {
+  margin-top: 4px;
 }
 
 @media (width <= 960px) {

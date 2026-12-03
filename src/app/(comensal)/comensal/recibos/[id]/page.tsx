@@ -1,10 +1,12 @@
 import { ReciboDetallePage } from "../../../../../features/comensal/pages/ReciboDetallePage";
+import { requerirSesionComensal } from "../../../../../server/auth/comensal";
 
 type PageProps = {
   params: Promise<{ id: string }>;
 };
 
 export default async function Page({ params }: PageProps) {
+  await requerirSesionComensal();
   const { id } = await params;
   return <ReciboDetallePage id={id} />;
 }

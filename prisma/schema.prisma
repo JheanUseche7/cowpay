@@ -65,7 +65,7 @@ model Admin {
 model Mesero {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -74,13 +74,15 @@ model Mesero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialMesero[]
   sessions SessionMesero[]
+
+  @@unique([restauranteId, email])
 }
 
 // Cuenta que crea el admin para alguien de cocina de su restaurante.
 model Cocina {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -89,13 +91,15 @@ model Cocina {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCocina[]
   sessions SessionCocina[]
+
+  @@unique([restauranteId, email])
 }
 
 // Cuenta que crea el admin para alguien de caja de su restaurante.
 model Cajero {
   id String @id
   name String
-  email String @unique
+  email String
   emailVerified Boolean
   image String?
   createdAt DateTime
@@ -104,6 +108,8 @@ model Cajero {
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCajero[]
   sessions SessionCajero[]
+
+  @@unique([restauranteId, email])
 }
 
 // El comensal se registra por su cuenta y puede entrar con el usuario o el correo.

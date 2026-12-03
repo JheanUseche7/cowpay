@@ -1,17 +1,70 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
+
+import { createAuthClient } from "better-auth/react";
 import {
   ArrowRight,
   Check,
+  CircleAlert,
   Clock,
   Info,
   LockKeyhole,
+  Mail,
   TriangleAlert,
-  User,
 } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, type SubmitEvent } from "react";
+import type { RestauranteDeAcceso } from "../../../server/auth/acceso-restaurante";
 import styles from "../styles/EntrarPage.module.css";
 
-export function EntrarPage() {
+// Cliente de Better Auth para las cuentas de cocina.
+const auth = createAuthClient({ basePath: "/api/auth/cocina" });
+
+export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso | null }) {
+  const [mensaje, setMensaje] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (!restaurante) return;
+
+    const datos = new FormData(evento.currentTarget);
+    const email = String(datos.get("correo") ?? "").trim();
+    const password = String(datos.get("password") ?? "");
+    const rememberMe = datos.get("mantenerSesion") === "on";
+
+    setMensaje("");
+    setEnviando(true);
+
+    try {
+      const { error } = await auth.signIn.email({
+        email,
+        password,
+        rememberMe,
+      }, {
+        headers: { "x-cowpay-restaurante": restaurante.id },
+      });
+
+      if (error) {
+        if (error.status === 401) {
+          setMensaje("Correo o contraseña incorrectos. Intenta de nuevo.");
+        } else if (error.status === 429) {
+          // Better Auth limita los intentos seguidos para frenar ataques.
+          setMensaje("Demasiados intentos seguidos. Espera un momento.");
+        } else {
+          setMensaje("No pudimos iniciar sesión. Intenta de nuevo.");
+        }
+        return;
+      }
+
+      window.location.assign("/cocina");
+    } catch {
+      setMensaje("No pudimos conectar con el servidor. Intenta de nuevo.");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   return (
     <main className={styles.page}>
       <section className={styles.presentacion}>
@@ -52,20 +105,28 @@ export function EntrarPage() {
       <section className={styles.acceso}>
         <div className={styles.contenido}>
           <h2>Ingresar como cocina</h2>
+          <p>{restaurante ? restaurante.nombre : "Pide a tu administrador el enlace de acceso de tu restaurante."}</p>
           <p className={styles.subtitulo}>
-            Usa las credenciales que te dio el administrador del restaurante.
+            Usa el correo y la contraseña que te dio el administrador del
+            restaurante.
           </p>
 
-          <form className={styles.formulario}>
+          <form
+            className={styles.formulario}
+            method="post"
+            onSubmit={iniciarSesion}
+          >
             <div className={styles.campo}>
-              <label htmlFor="usuario">Usuario</label>
+              <label htmlFor="correo">Correo electrónico</label>
               <div className={styles.entradaConIcono}>
-                <User size={18} aria-hidden="true" />
+                <Mail size={18} aria-hidden="true" />
                 <input
-                  id="usuario"
-                  name="usuario"
+                  id="correo"
+                  name="correo"
+                  type="email"
                   autoComplete="username"
-                  placeholder="cocina.arepique"
+                  placeholder="cocina@arepique.com"
+                  required
                 />
               </div>
             </div>
@@ -81,10 +142,11 @@ export function EntrarPage() {
                 <LockKeyhole size={18} aria-hidden="true" />
                 <input
                   id="contrasena"
-                  name="contrasena"
+                  name="password"
                   type="password"
                   autoComplete="current-password"
                   placeholder="Escribe tu contraseña"
+                  required
                 />
               </div>
             </div>
@@ -94,11 +156,23 @@ export function EntrarPage() {
               Mantener la sesión abierta en esta pantalla
             </label>
 
-            {/* Demostración: entra al tablero sin validar credenciales. */}
-            <Link href="/cocina" className={styles.botonEntrar}>
+            <div role="alert" className={styles.error}>
+              {mensaje && (
+                <>
+                  <CircleAlert size={18} aria-hidden="true" />
+                  {mensaje}
+                </>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className={styles.botonEntrar}
+              disabled={enviando || !restaurante}
+            >
               <ArrowRight size={18} aria-hidden="true" />
-              Iniciar sesión
-            </Link>
+              {enviando ? "Iniciando sesión…" : "Iniciar sesión"}
+            </button>
           </form>
 
           <p className={styles.aviso}>

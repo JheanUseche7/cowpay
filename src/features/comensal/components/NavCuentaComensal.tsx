@@ -4,7 +4,7 @@ import { Bell, ChevronDown, Compass, Heart, House, ReceiptText, UserRound } from
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { perfilDemo } from "../datosInicioComensal";
+import { BotonCerrarSesion } from "./BotonCerrarSesion";
 import { BuscadorComensal } from "./BusquedaComensal";
 import styles from "../styles/InicioComensalPage.module.css";
 
@@ -15,8 +15,10 @@ const enlaces = [
   { href: "/comensal/historial", texto: "Historial", Icono: ReceiptText },
 ];
 
-export function NavCuentaComensal() {
+export function NavCuentaComensal({ nombre }: { nombre: string }) {
   const ruta = usePathname();
+  const partes = nombre.trim().split(/\s+/);
+  const iniciales = partes.slice(0, 2).map((parte) => parte[0]).join("").toUpperCase();
 
   return (
     <header className={styles.header}>
@@ -55,13 +57,14 @@ export function NavCuentaComensal() {
           </details>
           <details className={styles.perfil} name="panel-comensal">
             <summary aria-label="Menú de perfil">
-              <span className={styles.iniciales} aria-hidden="true">{perfilDemo.iniciales}</span>
-              {perfilDemo.nombre}
+              <span className={styles.iniciales} aria-hidden="true">{iniciales || "C"}</span>
+              <span className={styles.nombrePerfil}>{partes[0] || "Perfil"}</span>
               <ChevronDown size={13} aria-hidden="true" />
             </summary>
             <div className={styles.menuCuenta}>
               <Link href="/comensal/ajustes">Mi perfil</Link>
               <Link href="/comensal/resenas">Mis reseñas</Link>
+              <BotonCerrarSesion />
             </div>
           </details>
         </div>
