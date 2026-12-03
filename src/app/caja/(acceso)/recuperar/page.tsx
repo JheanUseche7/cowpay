@@ -1,6 +1,10 @@
-import { FormularioRecuperacion } from "../../../../features/personal/FormularioRecuperacion";
+import { RecuperarPage } from "../../../../features/caja/pages/RecuperarPage";
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ enviada?: string }> }) {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ enviada?: string }>;
+}) {
   const { enviada } = await searchParams;
-  return <FormularioRecuperacion cargo="CAJA" enviada={enviada === "1"} />;
+  return <RecuperarPage enviada={enviada === "1"} />;
 }
