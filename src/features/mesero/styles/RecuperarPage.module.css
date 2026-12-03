@@ -76,6 +76,10 @@ input.formularios::placeholder {
   color: #4b625b;
 }
 
+.contenedorFormulario input[type="password"] { padding-inline: 12px; }
+.contenedorFormulario + label { margin-top: 14px; }
+.errorRestablecer { margin: 0 0 12px; color: #a02424; }
+
 .boton {
   min-height: 52px;
   margin-top: 22px;

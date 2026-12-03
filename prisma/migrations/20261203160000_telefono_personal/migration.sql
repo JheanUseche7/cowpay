@@ -1,0 +1,7 @@
+BEGIN;
+
+ALTER TABLE "Mesero" ADD COLUMN "telefono" TEXT;
+ALTER TABLE "Cocina" ADD COLUMN "telefono" TEXT;
+ALTER TABLE "Cajero" ADD COLUMN "telefono" TEXT;
+
+COMMIT;

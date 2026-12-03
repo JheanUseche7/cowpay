@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "../db/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
+import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
 export const authSuperAdmin = betterAuth({
   basePath: "/api/auth/superadmin",
@@ -16,9 +17,9 @@ export const authSuperAdmin = betterAuth({
   verification: { modelName: "VerificacionSuperAdmin" },
   session: {
     modelName: "SessionSuperAdmin",
-    expiresIn: 2 * 60 * 60, // 2 horas
-    disableSessionRefresh: true,
+    ...duracionSesionCowPay,
   },
+  databaseHooks: { session: vencimientoAlCrearSesion },
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,

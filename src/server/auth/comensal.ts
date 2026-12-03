@@ -8,6 +8,7 @@ import { cache } from "react";
 import { prisma } from "../db/prisma";
 import { enviarCorreoRestablecimiento } from "./correo-restablecimiento";
 import { proveedorGoogleComensal } from "./google-comensal";
+import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
 export const authComensal = betterAuth({
   basePath: "/api/auth/comensal",
@@ -21,7 +22,8 @@ export const authComensal = betterAuth({
     modelName: "CredencialComensal",
     storeStateStrategy: "cookie",
   },
-  session: { modelName: "SessionComensal" },
+  session: { modelName: "SessionComensal", ...duracionSesionCowPay },
+  databaseHooks: { session: vencimientoAlCrearSesion },
   verification: { modelName: "VerificacionComensal" },
   emailAndPassword: {
     enabled: true,

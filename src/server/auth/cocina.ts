@@ -9,7 +9,7 @@ export const authCocina = accesosPersonal.cocina.auth;
 export const requerirSesionCocina = cache(async () => {
   const session = await authCocina.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || !session.user.activo) {
     redirect("/cocina/login");
   }
 

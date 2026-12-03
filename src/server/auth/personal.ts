@@ -2,10 +2,13 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { prisma } from "../db/prisma";
+import type { CargoPersonal } from "../../features/personal/cargos";
+import { cuentaPersonalActiva } from "./gestion-personal";
+import { duracionSesionCowPay, limitarVencimientoSesion } from "./duracion-sesion";
 
 type ModeloPersonal = "Mesero" | "Cocina" | "Cajero";
 
-function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
+function configurarAccesoPersonal(modelo: ModeloPersonal, area: string, cargo: CargoPersonal) {
   return betterAuth({
     basePath: `/api/auth/${area}`,
     advanced: { cookiePrefix: `cowpay-${area}` },
@@ -18,10 +21,20 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
       modelName: modelo,
       additionalFields: {
         restauranteId: { type: "string", required: true },
+        activo: { type: "boolean", required: false, defaultValue: true, input: false },
       },
     },
     account: { modelName: `Credencial${modelo}` },
-    session: { modelName: `Session${modelo}` },
+    session: { modelName: `Session${modelo}`, ...duracionSesionCowPay },
+    databaseHooks: {
+      session: {
+        create: {
+          before: async (sesion) => (await cuentaPersonalActiva(cargo, sesion.userId))
+            ? limitarVencimientoSesion(sesion)
+            : false,
+        },
+      },
+    },
     verification: { modelName: `Verificacion${modelo}` },
     emailAndPassword: { enabled: true, autoSignIn: false },
     disabledPaths: ["/sign-up/email", "/update-user"],
@@ -31,17 +44,17 @@ function configurarAccesoPersonal(modelo: ModeloPersonal, area: string) {
 
 export const accesosPersonal = {
   mesero: {
-    auth: configurarAccesoPersonal("Mesero", "mesero"),
+    auth: configurarAccesoPersonal("Mesero", "mesero", "MESERO"),
     buscarPorCorreo: (email: string) =>
       prisma.mesero.findUnique({ where: { email }, select: { id: true } }),
   },
   cocina: {
-    auth: configurarAccesoPersonal("Cocina", "cocina"),
+    auth: configurarAccesoPersonal("Cocina", "cocina", "COCINA"),
     buscarPorCorreo: (email: string) =>
       prisma.cocina.findUnique({ where: { email }, select: { id: true } }),
   },
   caja: {
-    auth: configurarAccesoPersonal("Cajero", "caja"),
+    auth: configurarAccesoPersonal("Cajero", "caja", "CAJA"),
     buscarPorCorreo: (email: string) =>
       prisma.cajero.findUnique({ where: { email }, select: { id: true } }),
   },

@@ -9,7 +9,7 @@ export const authMesero = accesosPersonal.mesero.auth;
 export const requerirSesionMesero = cache(async () => {
   const session = await authMesero.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || !session.user.activo) {
     redirect("/mesero/login");
   }
 

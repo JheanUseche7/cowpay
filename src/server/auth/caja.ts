@@ -9,7 +9,7 @@ export const authCaja = accesosPersonal.caja.auth;
 export const requerirSesionCaja = cache(async () => {
   const session = await authCaja.api.getSession({ headers: await headers() });
 
-  if (!session) {
+  if (!session || !session.user.activo) {
     redirect("/caja/login");
   }
 

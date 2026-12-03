@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "../db/prisma";
+import { duracionSesionCowPay, vencimientoAlCrearSesion } from "./duracion-sesion";
 
 export const authAdmin = betterAuth({
   basePath: "/api/auth/admin",
@@ -21,7 +22,8 @@ export const authAdmin = betterAuth({
   },
   account: { modelName: "CredencialAdmin" },
   verification: { modelName: "VerificacionAdmin" },
-  session: { modelName: "SessionAdmin" },
+  session: { modelName: "SessionAdmin", ...duracionSesionCowPay },
+  databaseHooks: { session: vencimientoAlCrearSesion },
   emailAndPassword: { enabled: true, autoSignIn: false },
   disabledPaths: ["/sign-up/email", "/update-user"],
   plugins: [nextCookies()],
