@@ -1,6 +1,8 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
+import Image from "next/image";
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import styles from "../styles/RecuperarPage.module.css";
 
@@ -38,23 +40,62 @@ export function RecuperarPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <h1>Recuperar contraseña</h1>
+    <main className={styles.pagina}>
+      <section className={styles.imagen} aria-hidden="true" />
 
-      <form onSubmit={pedirEnlace}>
-        <label htmlFor="email">Correo electrónico</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-        />
-        <button type="submit" disabled={enviando}>
-          {enviando ? "Enviando..." : "Enviar enlace"}
-        </button>
-        <p role="status">{mensaje}</p>
-      </form>
+      <section className={styles.lado}>
+        <div className={styles.tarjeta}>
+          <Image
+            src="/media/compartido/logo-cowpay-removebg.png"
+            alt="CowPay"
+            width={120}
+            height={33}
+            className={styles.logo}
+          />
+
+          <h1 className={styles.titulo}>Recuperar contraseña</h1>
+          <p className={styles.subtitulo}>
+            Ingresa tu correo y te enviaremos un enlace para restablecer tu
+            contraseña.
+          </p>
+
+          <form
+            className={styles.formulario}
+            method="post"
+            onSubmit={pedirEnlace}
+          >
+            <div className={styles.campo}>
+              <label htmlFor="email">Correo electrónico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="superadmin@cowpay.com"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={styles.boton}
+              disabled={enviando}
+            >
+              {enviando ? "Enviando..." : "Enviar enlace de recuperación"}
+            </button>
+
+            {mensaje && (
+              <p className={styles.mensaje} role="status">
+                {mensaje}
+              </p>
+            )}
+          </form>
+
+          <Link href="/superadmin/login" className={styles.enlace}>
+            Volver a iniciar sesión
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

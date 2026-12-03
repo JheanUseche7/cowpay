@@ -246,7 +246,7 @@ export default function Page() {
         <p>Responsable: Santiago Diaz Palma</p>
         <ul>
           <li>
-            <Link href="/admin/entrar">/admin/entrar</Link>
+            <Link href="/admin/login">/admin/login</Link>
           </li>
           <li>
             <Link href="/admin">/admin</Link>
@@ -279,7 +279,7 @@ export default function Page() {
         <p>Responsable: Santiago Diaz Palma</p>
         <ul>
           <li>
-            <Link href="/superadmin/entrar">/superadmin/entrar</Link>
+            <Link href="/superadmin/login">/superadmin/login</Link>
           </li>
           <li>
             <Link href="/superadmin">/superadmin</Link>

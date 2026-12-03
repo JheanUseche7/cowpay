@@ -1,11 +1,35 @@
+import Image from "next/image";
+import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { authSuperAdmin } from "../../../server/auth/superadmin";
 import { SuperadminNav } from "./SuperadminNav";
 import styles from "../styles/SuperadminHeader.module.css";
 
-export function SuperadminHeader() {
+type SuperadminHeaderProps = {
+  nombre: string;
+};
+
+async function cerrarSesion() {
+  "use server";
+
+  await authSuperAdmin.api.signOut({ headers: await headers() });
+  redirect("/superadmin/login");
+}
+
+export function SuperadminHeader({ nombre }: SuperadminHeaderProps) {
   return (
-    <header className={styles.header}>
-      <p>Cowpay; Superadmin de Cowpay</p>
-      <SuperadminNav />
-    </header>
+    <aside className={styles.sidebar}>
+      <Link href="/superadmin" className={styles.brand} aria-label="CowPay, inicio">
+        <Image
+          src="/media/compartido/logo-cowpay-removebg.png"
+          alt="CowPay"
+          width={120}
+          height={33}
+          priority
+        />
+      </Link>
+      <SuperadminNav nombre={nombre} cerrarSesion={cerrarSesion} />
+    </aside>
   );
 }
