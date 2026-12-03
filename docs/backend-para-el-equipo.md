@@ -37,7 +37,9 @@ El [panel de personal](../src/app/admin/%28panel%29/personal/page.tsx) obtiene e
 
 El personal usa **Olvidé mi contraseña** en el acceso de su cargo. El administrador revisa la solicitud desde **Cuentas de personal** y puede aprobarla para enviar un enlace de un solo uso, válido durante 30 minutos. También puede asignar una contraseña nueva desde la cuenta. En ambos casos se cierran las sesiones anteriores y se envía un aviso sin incluir la contraseña.
 
-Los correos usan `RESEND_API_KEY` y `RESEND_FROM_EMAIL`. Para enviarlos a todo el equipo, el remitente debe usar un dominio verificado en Resend. Los enlaces apuntan a `BETTER_AUTH_URL`. Si apunta a `localhost`, se abren en el computador donde está corriendo CowPay.
+Configura `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en el `.env` de la instancia donde el administrador aprueba la solicitud. Con el remitente de prueba `onboarding@resend.dev`, el destinatario debe ser el correo de la cuenta de Resend. Para enviar a otros destinatarios, usa un remitente de un dominio verificado en Resend. Si el envío falla, el panel muestra el motivo y permite volver a intentar.
+
+Los enlaces apuntan a `BETTER_AUTH_URL`. En una prueba en el mismo computador, usa la dirección y el puerto que muestra `pnpm dev`. Si el empleado abre el enlace desde otro equipo, configura una URL de CowPay accesible desde ese equipo. Reinicia Next.js después de guardar el `.env`.
 
 ## Logo del restaurante
 

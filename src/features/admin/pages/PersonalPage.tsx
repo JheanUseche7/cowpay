@@ -24,7 +24,14 @@ const mensajes = {
   eliminar: "Cuenta eliminada.",
   cancelada: "Solicitud descartada.",
   enviada: "El proveedor de correo aceptó el envío del enlace.",
-  "correo-error": "No se pudo enviar el enlace. Revisa la configuración de correo y vuelve a intentarlo.",
+  "correo-config": "Falta configurar RESEND_API_KEY en el servidor.",
+  "correo-url": "Configura BETTER_AUTH_URL con la dirección de CowPay para generar el enlace.",
+  "correo-prueba": "El remitente de prueba de Resend solo permite enviar al correo de la cuenta. Usa un remitente de un dominio verificado para enviar a otros correos.",
+  "correo-dominio": "Resend rechazó el dominio del remitente. Revisa RESEND_FROM_EMAIL y la verificación del dominio.",
+  "correo-credenciales": "Resend rechazó la clave de envío. Revisa RESEND_API_KEY y sus permisos.",
+  "correo-limite": "Resend alcanzó un límite de envío. Inténtalo más tarde.",
+  "correo-conexion": "El servidor no pudo conectarse con Resend. Inténtalo de nuevo.",
+  "correo-error": "Resend rechazó el envío. Revisa el detalle en los registros de Resend.",
   "clave-cambiada": "Contraseña actualizada. Se cerraron las sesiones y se envió una notificación.",
   "clave-sin-correo": "Contraseña actualizada y sesiones cerradas. No se pudo enviar la notificación.",
   "clave-invalida": "La contraseña debe tener entre 8 y 128 caracteres y coincidir con la confirmación.",
@@ -177,7 +184,8 @@ export function PersonalPage({
   editarId?: string;
 }) {
   const mensaje = resultado && Object.hasOwn(mensajes, resultado) ? mensajes[resultado as keyof typeof mensajes] : null;
-  const error = resultado && ["error", "campos", "correo-ocupado", "correo-error", "foto-invalida", "clave-sin-correo", "clave-invalida", "no-disponible"].includes(resultado);
+  const error = resultado && (resultado.startsWith("correo-") ||
+    ["error", "campos", "foto-invalida", "clave-sin-correo", "clave-invalida", "no-disponible"].includes(resultado));
   const porId = new Map(cuentas.map((cuenta) => [`${cuenta.cargo}:${cuenta.id}`, cuenta]));
   const solicitudesVisibles = solicitudes.flatMap((solicitud) => {
     const cuenta = porId.get(`${solicitud.cargo}:${solicitud.cuentaId}`);
