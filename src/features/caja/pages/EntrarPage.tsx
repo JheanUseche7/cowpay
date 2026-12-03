@@ -14,19 +14,17 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
-import type { RestauranteDeAcceso } from "../../../server/auth/acceso-restaurante";
 import styles from "../styles/EntrarPage.module.css";
 
 // Cliente de Better Auth para las cuentas de caja.
 const auth = createAuthClient({ basePath: "/api/auth/caja" });
 
-export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso | null }) {
+export function EntrarPage() {
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
 
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
-    if (!restaurante) return;
 
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
@@ -41,8 +39,6 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
         email,
         password,
         rememberMe,
-      }, {
-        headers: { "x-cowpay-restaurante": restaurante.id },
       });
 
       if (error) {
@@ -105,7 +101,6 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
       <section className={styles.acceso}>
         <div className={styles.contenido}>
           <h2>Ingresar como caja</h2>
-          <p>{restaurante ? restaurante.nombre : "Pide a tu administrador el enlace de acceso de tu restaurante."}</p>
           <p className={styles.subtitulo}>
             Usa el correo y la contraseña que te dio el administrador del
             restaurante.
@@ -168,7 +163,7 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
             <button
               type="submit"
               className={styles.botonEntrar}
-              disabled={enviando || !restaurante}
+              disabled={enviando}
             >
               <ArrowRight size={18} aria-hidden="true" />
               {enviando ? "Iniciando sesión…" : "Iniciar sesión"}

@@ -5,19 +5,17 @@ import { CircleAlert, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
-import type { RestauranteDeAcceso } from "../../../server/auth/acceso-restaurante";
 import styles from "../styles/EntrarPage.module.css";
 
 const auth = createAuthClient({ basePath: "/api/auth/mesero" });
 
-export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso | null }) {
+export function EntrarPage() {
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [mostrarClave, setMostrarClave] = useState(false);
 
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
-    if (!restaurante) return;
 
     const datos = new FormData(evento.currentTarget);
     const email = String(datos.get("correo") ?? "").trim();
@@ -27,9 +25,7 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
     setEnviando(true);
 
     try {
-      const { error } = await auth.signIn.email({ email, password }, {
-        headers: { "x-cowpay-restaurante": restaurante.id },
-      });
+      const { error } = await auth.signIn.email({ email, password });
 
       if (error) {
         setMensaje(
@@ -62,7 +58,6 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
               height={100}
             />
             <h1 id="titulo-mesero">Acceso de mesero</h1>
-            <p>{restaurante ? restaurante.nombre : "Pide a tu administrador el enlace de acceso de tu restaurante."}</p>
             <p>
               Inicia sesión con tu correo y contraseña para empezar el turno.
             </p>
@@ -128,7 +123,7 @@ export function EntrarPage({ restaurante }: { restaurante: RestauranteDeAcceso |
                 </>
               )}
             </div>
-            <button className={styles.boton} type="submit" disabled={enviando || !restaurante}>
+            <button className={styles.boton} type="submit" disabled={enviando}>
               {enviando ? "Iniciando sesión…" : "Iniciar sesión"}
             </button>
             <span className={styles.soloLectores} role="status">
