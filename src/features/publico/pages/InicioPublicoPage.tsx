@@ -1,7 +1,7 @@
 import { ArrowRight, Search } from "lucide-react";
-import styles from "../styles/InicioPublicoPage.module.css";
+import styles from  "../components/styles/PasosParaUsarCowpay.module.css";
 import PasosParaUsarCowpay from "../components/PasosParaUsarCowpay";
-import stylesPasos from "../components/styles/PasosParaUsarCowpay.module.css";
+import stylesPasos from "../components/PasosParaUsarCowpay";
 
 export function InicioPublicoPage() {
   return (
@@ -85,7 +85,7 @@ export function InicioPublicoPage() {
 
       <section className={styles.paracomensales}>
         <span className={styles.para}>PARA COMENSALES</span>
-        <h2> Lo que puedes hacer con tu cuenta</h2>
+        <h2>Lo que puedes hacer con tu cuenta</h2>
         <p>
           Pedir no necesita cuenta. La cuenta te sirve para lo que pasa antes y
           después de la mesa.
@@ -104,7 +104,7 @@ export function InicioPublicoPage() {
 
           <div className={styles.reseñasvalen}>
             <div className={styles.reseñassi}>
-              <h3>Divide sin pelear</h3>
+              <h3>Reseñas que valen</h3>
               <p>
                 Solo puede reseñar quien consumió y pagó allí. Se publican
                 anónimas, así que nadie se siente vigilado.
@@ -137,14 +137,14 @@ export function InicioPublicoPage() {
               <h3>Amigos guardados</h3>
               <p>
                 Los que siempre comen contigo quedan listos para asignarles su
-                parte sin escribir nombres cada vez
+                parte sin escribir nombres cada vez.
               </p>
             </div>
           </div>
 
           <div className={styles.avisospedido}>
             <div className={styles.avisos}>
-              <h3>Avisos de tu pedido.</h3>
+              <h3>Avisos de tu pedido</h3>
               <p>
                 Te decimos cuándo entró a cocina, cuándo está listo y cuándo se
                 aprobó tu pago.
@@ -158,36 +158,44 @@ export function InicioPublicoPage() {
         <div className={styles.prestaurantes}>
           <h4>PARA RESTAURANTES</h4>
         </div>
+
         <div className={styles.restaurantetitulo}>
-          <h1> Menos filas en caja, más mesas atendidas.</h1>
-          <p>Tus clientes piden y pagan desde su celular. Tú recibes los pedidos directo en cocina, cobras más rapido y dejas de imprimir cartas cada vez de cambias un precio.</p>
+          <h2>Menos filas en caja, más mesas atendidas.</h2>
+          <p>
+            Tus clientes piden y pagan desde su celular. Tú recibes los pedidos
+            directo en cocina, cobras más rápido y dejas de imprimir cartas cada
+            vez que cambias un precio.
+          </p>
           <ul>
-            <li> ✓Menú digital que actualizas tú mismo, sin reimprimir nada</li>
-            <li>✓Los pedidos entran directo a la pantalla de cocina</li>
-            <li>✓La cuenta se divide sola: el mesero no hace cálculos</li>
-            <li>✓Reseñas verificadas de gente que si comió en tu local</li>
+            <li>✓ Menú digital que actualizas tú mismo, sin reimprimir nada</li>
+            <li>✓ Los pedidos entran directo a la pantalla de cocina</li>
+            <li>✓ La cuenta se divide sola: el mesero no hace cálculos</li>
+            <li>✓ Reseñas verificadas de gente que sí comió en tu local</li>
           </ul>
         </div>
-        <div className={styles.verplanes}></div>
-        <button className={styles.boton}>
-          <ArrowRight size={16}/>
-          Ver planes
-        </button>
+
+        <div className={styles.verplanes}>
+          <button className={styles.boton}>
+            <ArrowRight size={16} />
+            Ver planes
+          </button>
+        </div>
+
         <div className={styles.paraimagen}>
-          <img  
-          src="/media/publico/pararestaurantes.png"
-          alt="personas tomando algo"
-          ></img>
-          <img src="/media/publico/pararestaurantes1.png"
-          alt="personas en restaurante"
-          ></img>
-          <img src="/media/publico/pararestaurantes3.png"
-          alt="personas viendo una pantalla"
-          ></img>
+          <img
+            src="/media/publico/pararestaurantes.png"
+            alt="Personas tomando algo"
+          />
+          <img
+            src="/media/publico/pararestaurantes1.png"
+            alt="Personas en un restaurante"
+          />
+          <img
+            src="/media/publico/pararestaurantes3.png"
+            alt="Personas viendo una pantalla"
+          />
         </div>
       </section>
-
-    
     </main>
   );
 }
