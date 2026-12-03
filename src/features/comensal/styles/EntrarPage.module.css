@@ -17,7 +17,20 @@
 .pieAcceso {
   display: flex;
   margin-top: 8px;
+}
+
+.pieAcceso,
+.contenido > .crearCuenta,
+.contenido > .avisoGoogle {
   padding-inline-start: 6px;
+}
+
+.contenidoLogin > .crearCuenta {
+  padding-inline-start: 0;
+}
+
+.contenidoLogin > .pieAcceso {
+  padding-inline-start: 7px;
 }
 
 .crearCuenta + .pieAcceso {
@@ -136,7 +149,7 @@
   text-wrap: balance;
 }
 
-.contenido a:not(.volver) {
+.contenido a:not(.volver, .botonEntrar) {
   color: #246a27;
   font-weight: 600;
   text-underline-offset: 3px;
@@ -161,6 +174,7 @@
 }
 
 .entradaConIcono {
+  --fondo-entrada: #fff;
   display: flex;
   align-items: center;
   min-height: var(--altura-entrada, 46px);
@@ -168,12 +182,40 @@
   gap: 9px;
   border: 1px solid #929d92;
   border-radius: 10px;
-  background: #fff;
+  background: var(--fondo-entrada);
+}
+
+.entradaConIcono:focus-within {
+  --fondo-entrada: #fafcfa;
+}
+
+.entradaConIcono:has(input:is(:autofill, :-webkit-autofill)) {
+  --fondo-entrada: #e8f0fe;
 }
 
 .entradaConIcono:has(input:focus) {
   outline: 2px solid var(--color-verde-para-los-botones);
   outline-offset: -1px;
+}
+
+.entradaConIcono:has(input[aria-invalid="true"]) {
+  border-color: #b2342c;
+  outline-color: #b2342c;
+}
+
+.errorCampo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: #9c2019;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.errorCampo svg {
+  flex: none;
+  height: 1lh;
 }
 
 .entradaConIcono svg {
@@ -189,6 +231,8 @@
   border: 0;
   outline: none;
   background: transparent;
+  /* Cubre también el fondo de la vista previa de autocompletado. */
+  box-shadow: inset 0 0 0 100px var(--fondo-entrada);
   color: inherit;
   font: inherit;
 }
@@ -248,14 +292,54 @@
 }
 
 .botonEntrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 0;
   background: var(--color-verde-para-los-botones);
   color: #fff;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .botonEntrar:hover {
   background: #216524;
+}
+
+.botonEntrar:disabled {
+  background: #216524;
+  cursor: default;
+}
+
+.cargando {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cargando svg {
+  animation: girar 0.85s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando svg {
+    animation-duration: 1.8s;
+  }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.soloLectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .page :focus-visible:not(.entradaConIcono input),
@@ -318,15 +402,29 @@
   border: 1px solid #dedfda;
   background: #fff;
   color: #535d53;
+  cursor: pointer;
+}
+
+.botonGoogle:hover:enabled {
+  border-color: #aebbad;
 }
 
 .botonGoogle:disabled {
-  cursor: not-allowed;
+  cursor: default;
+}
+
+.errorGoogle:not(:empty) {
+  margin-top: 8px;
+}
+
+.contenido .avisoGoogle {
+  margin-top: 9px;
+  font-size: 0.8125rem;
 }
 
 .contenido > .crearCuenta {
   margin-top: 18px;
-  text-align: center;
+  text-align: start;
   font-size: 0.875rem;
 }
 

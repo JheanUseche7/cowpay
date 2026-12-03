@@ -1,45 +1,130 @@
 "use client";
 
-import { useState, type ReactNode, type SubmitEvent } from "react";
+import { CircleAlert, LoaderCircle } from "lucide-react";
+import { createContext, useContext, useState, type ReactNode, type SubmitEvent } from "react";
 import styles from "../styles/EntrarPage.module.css";
 
 type FormularioAccesoProps = {
   children: ReactNode;
   boton: string;
-  mensajePendiente: string;
+  alEnviar: (datos: FormData) => Promise<string | null>;
+  alCompletar?: () => void;
+  textoEnviando?: string;
   confirmarClave?: boolean;
 };
+
+type ErrorCampo = { campo: string; mensaje: string };
+const ContextoErrorCampo = createContext<ErrorCampo | null>(null);
+
+export function useErrorCampo(campo: string) {
+  const error = useContext(ContextoErrorCampo);
+  return error?.campo === campo ? error.mensaje : undefined;
+}
+
+export function AvisoCampo({ campo, mensaje }: ErrorCampo) {
+  return (
+    <p id={`${campo}-error`} className={styles.errorCampo} role="alert">
+      <CircleAlert size={15} aria-hidden="true" />
+      {mensaje}
+    </p>
+  );
+}
+
+function mensajeCampoInvalido(campo: HTMLInputElement) {
+  if (campo.name === "terminos") {
+    return "Acepta los términos de servicio y la política de privacidad para continuar.";
+  }
+  if (campo.validity.valueMissing) return "Completa este campo.";
+  if (campo.validity.typeMismatch) return "Escribe un correo electrónico válido.";
+  if (campo.validity.tooShort) return `Escribe al menos ${campo.minLength} caracteres.`;
+  if (campo.validity.tooLong) return `Escribe hasta ${campo.maxLength} caracteres.`;
+  return "Revisa el valor de este campo.";
+}
 
 export function FormularioAcceso({
   children,
   boton,
-  mensajePendiente,
+  alEnviar,
+  alCompletar,
+  textoEnviando = "Enviando…",
   confirmarClave,
 }: FormularioAccesoProps) {
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [errorCampo, setErrorCampo] = useState<ErrorCampo | null>(null);
 
-  function revisarFormulario(evento: SubmitEvent<HTMLFormElement>) {
+  function marcarCampo(campo: HTMLInputElement, mensaje: string) {
+    setErrorCampo({ campo: campo.id, mensaje });
+    setMensaje("");
+    campo.focus();
+  }
+
+  async function revisarFormulario(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (enviando) return;
 
-    const datos = new FormData(evento.currentTarget);
-
-    if (confirmarClave && datos.get("password") !== datos.get("confirmarClave")) {
-      setError(true);
-      setMensaje("Las contraseñas no coinciden.");
-      evento.currentTarget.querySelector<HTMLInputElement>('[name="confirmarClave"]')?.focus();
+    const formulario = evento.currentTarget;
+    const campoInvalido = formulario.querySelector<HTMLInputElement>("input:invalid");
+    if (campoInvalido) {
+      marcarCampo(campoInvalido, mensajeCampoInvalido(campoInvalido));
       return;
     }
 
+    const datos = new FormData(formulario);
+    if (
+      confirmarClave &&
+      datos.get("password") !== datos.get("confirmarClave")
+    ) {
+      const confirmacion = formulario.querySelector<HTMLInputElement>('[name="confirmarClave"]');
+      if (confirmacion) marcarCampo(confirmacion, "Las contraseñas no coinciden.");
+      return;
+    }
+
+    setErrorCampo(null);
     setError(false);
-    setMensaje(mensajePendiente);
+
+    setMensaje("");
+    setEnviando(true);
+
+    try {
+      const errorEnvio = await alEnviar(datos);
+      setError(errorEnvio !== null);
+      setMensaje(errorEnvio ?? "");
+      if (errorEnvio === null) alCompletar?.();
+    } catch {
+      setError(true);
+      setMensaje("No se pudo completar la solicitud. Inténtalo de nuevo.");
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
-    <form className={styles.formulario} method="post" onSubmit={revisarFormulario}>
-      {children}
-      <button type="submit" className={styles.botonEntrar}>{boton}</button>
+    <form
+      className={styles.formulario}
+      method="post"
+      noValidate
+      onChange={(evento) => {
+        if (evento.target instanceof HTMLInputElement && evento.target.id === errorCampo?.campo) {
+          setErrorCampo(null);
+        }
+      }}
+      onSubmit={revisarFormulario}
+    >
+      <ContextoErrorCampo.Provider value={errorCampo}>{children}</ContextoErrorCampo.Provider>
+      <button type="submit" className={styles.botonEntrar} disabled={enviando}>
+        {enviando ? (
+          <span className={styles.cargando}>
+            <LoaderCircle size={18} aria-hidden="true" />
+            {textoEnviando}
+          </span>
+        ) : boton}
+      </button>
       <p className={error ? styles.error : styles.aviso} role="status">{mensaje}</p>
+      <span className={styles.soloLectores} role="status">
+        {enviando ? textoEnviando : ""}
+      </span>
     </form>
   );
 }

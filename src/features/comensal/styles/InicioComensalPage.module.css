@@ -125,6 +125,7 @@
 
 .iniciales {
   display: grid;
+  flex: none;
   width: 27px;
   height: 27px;
   place-items: center;
@@ -133,6 +134,12 @@
   color: #15181c;
   font-size: 0.6875rem;
   font-weight: 700;
+}
+
+.nombrePerfil {
+  max-width: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .amigos summary:hover,
@@ -696,10 +703,26 @@
 }
 
 .cerrarSesion {
-  padding: 0;
+  padding: 0 6px;
   border: 0;
+  border-radius: 8px;
   background: transparent;
-  color: #545d54;
+  color: #9c2019;
+  cursor: pointer;
+}
+
+.cerrarSesion:hover {
+  background: #fff0ee;
+}
+
+.tarjeta .vincularGoogle {
+  width: fit-content;
+  margin-top: 14px;
+}
+
+.menuCuenta .cerrarSesion {
+  width: 100%;
+  margin-top: 4px;
 }
 
 .cuenta :focus-visible {

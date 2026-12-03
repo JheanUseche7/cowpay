@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { BuscadorComensal } from "../components/BusquedaComensal";
 import { RestaurantesCercanos } from "../components/RestaurantesCercanos";
-import { perfilDemo, restaurantesDemo } from "../datosInicioComensal";
+import { restaurantesDemo } from "../datosInicioComensal";
 import styles from "../styles/InicioComensalPage.module.css";
 
 const ultimaVisita = restaurantesDemo[0];
 const favoritos = restaurantesDemo.filter((restaurante) => restaurante.favorito);
 
-export function InicioComensalPage({ nombre = perfilDemo.nombre }: { nombre?: string }) {
+export function InicioComensalPage({ nombre }: { nombre: string }) {
+  const primerNombre = nombre.trim().split(/\s+/)[0];
   return (
     <main className={styles.page}>
       <header className={styles.titulo}>
-        <h1>Hola, {nombre}</h1>
+        <h1>Hola, {primerNombre || "comensal"}</h1>
         <p>¿Dónde vas a comer hoy?</p>
       </header>
 
