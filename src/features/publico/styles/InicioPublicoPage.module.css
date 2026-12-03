@@ -1,25 +1,22 @@
 
+
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   min-height: 560px;
 }
 
 .textoHero {
- 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 48px;
-  padding-right: 48px;
-  padding-bottom: 48px;
-  padding-left: 48px;
+  /* el texto empieza alineado con el resto de secciones */
+  padding: 48px clamp(24px, 3.5vw, 48px) 48px max(24px, calc(100% - 550px));
 }
 
-
 .textoHero h1 {
-  font-size: clamp(36px, 4.5vw, 60px);
+  font-size: clamp(32px, 4.5vw, 60px);
   line-height: 1.05;
   font-weight: 900;
   margin-bottom: 16px;
@@ -37,9 +34,9 @@
   font-size: 18px;
 }
 
-
 .botones {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 32px;
 }
@@ -76,11 +73,11 @@
   background-color: #f4f5f7;
 }
 
-
 .stats {
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  max-width: 440px;
 }
 
 .stat {
@@ -103,7 +100,6 @@
   font-size: 14px;
   color: var(--color-de-nav-publico);
 }
-
 
 .heroImage {
   position: relative;
@@ -128,9 +124,13 @@
   background: linear-gradient(to right, #fff 0%, transparent);
 }
 
+/* =========================================================
+   CÓMO FUNCIONA
+   ========================================================= */
+
 .comoFunciona {
   background: var(--color-de-fondo-para-contenido-publico);
-  padding: 64px 32px;
+  padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 32px);
   text-align: center;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .comoFunciona h2 {
-  font-size: 32px;
+  font-size: clamp(26px, 4vw, 32px);
   margin: 8px 0 12px;
 }
 
@@ -149,13 +149,17 @@
   font-size: 14px;
   max-width: 600px;
   margin: 0 auto 40px;
+
 }
 
+/* =========================================================
+   PARA COMENSALES
+   ========================================================= */
 
 .paracomensales {
   max-width: 1010px;
   margin: 0 auto;
-  padding: 64px 24px;
+  padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 24px);
   text-align: center;
 }
 
@@ -164,26 +168,23 @@
   font-weight: 700;
 }
 
-.paracomensales >h2 {
-  font-size: 30px;
-  margin: 12px ;
-
+.paracomensales > h2 {
+  font-size: clamp(25px, 4vw, 30px);
+  margin: 12px 0;
 }
 
-.paracomensales >p {
+.paracomensales > p {
   font-size: 16px;
   color: #6b6b73;
   margin-bottom: 40px;
 }
 
-
 .comensales {
-  display:grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap:14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   text-align: left;
 }
-
 
 .dividirsinpelear,
 .reseñasvalen,
@@ -195,15 +196,12 @@
   border: 1px solid #e5e7eb;
   border-radius: 14px;
   padding: 24px 12px;
-
 }
-
 
 .comensales h3 {
   font-size: 14px;
   font-weight: 600;
-  margin: 0 0 14 px;
-
+  margin: 0 0 14px;
 }
 
 .comensales p {
@@ -211,6 +209,599 @@
   line-height: 1.6;
   color: #6b6b73;
   margin: 0;
-
 }
-  
+
+/* =========================================================
+   PARA RESTAURANTES
+   ========================================================= */
+
+.pararestaurantes {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 420px);
+  column-gap: clamp(32px, 7vw, 100px);
+  justify-content: center;
+  align-items: start;
+  background: #fff0e6;
+  padding: clamp(40px, 6vw, 60px) clamp(16px, 4vw, 40px);
+}
+
+/* ----- Lado izquierdo (texto): columna 1 ----- */
+
+.prestaurantes {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  background: #a8500f;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.prestaurantes h4 {
+  margin: 0;
+  font-size: 11px;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.restaurantetitulo {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.restaurantetitulo h2 {
+  margin: 20px 0 16px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  color: #a8500f;
+}
+
+.restaurantetitulo p {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #a8500f;
+}
+
+.restaurantetitulo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: #a8500f;
+}
+
+.restaurantetitulo li {
+  margin-bottom: 10px;
+}
+
+.verplanes {
+  grid-column: 1;
+  grid-row: 3;
+  margin-top: 14px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #a8500f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: #873f0c;
+}
+
+/* ----- Lado derecho (imágenes): columna 2 ----- */
+
+.paraimagen {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.paraimagen img {
+  width: 100%;
+  height: clamp(90px, 16vw, 110px);
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* La primera imagen ocupa las dos columnas */
+.paraimagen img:first-child {
+  grid-column: 1 / -1;
+  height: clamp(110px, 22vw, 130px);
+  border-radius: 50px;
+}
+
+/* =========================================================
+   RESTAURANTES DESTACADOS
+   ========================================================= */
+
+.destacados {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: #f3f4f6;
+  padding: clamp(40px, 6vw, 60px) max(16px, calc((100% - 1100px) / 2));
+}
+
+.etiquetaDirectorio {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #15803d;
+}
+
+.destacados h2 {
+  grid-column: 1;
+  margin: 0 0 28px 0;
+  font-size: clamp(26px, 4vw, 32px);
+  color: #111827;
+}
+
+.verTodos {
+  grid-column: 2;
+  align-self: end;
+  margin-bottom: 34px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #15803d;
+  text-decoration: none;
+}
+
+.verTodos:hover {
+  text-decoration: underline;
+}
+
+/* ----- Las 4 tarjetas ----- */
+
+.grillaDestacados {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta h3 {
+  margin: 12px 0 6px 0;
+  padding: 0 14px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.tarjeta p {
+  margin: 0 0 6px 0;
+  padding: 0 14px;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+/* La última línea (estrella y reseñas) */
+.tarjeta p:last-child {
+  padding-bottom: 14px;
+  font-size: 13px;
+  color: #111827;
+}
+
+
+.testimonios {
+  background: white;
+  text-align: center;
+  padding: clamp(40px, 6vw, 60px) max(16px, calc((100% - 1000px) / 2));
+}
+
+.etiquetaTestimonios {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #15803d;
+}
+
+.testimonios h2 {
+  margin: 0 0 40px 0;
+  font-size: clamp(26px, 4vw, 32px);
+  color: #111827;
+}
+
+.testimonios p {
+  font-size: 16px;
+}
+
+
+.grillaTestimonios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.testimonio {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.estrellas {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #facc15;
+}
+
+.frase {
+  flex: 1;
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  font-size: 15px;
+  font-weight: bold;
+  color: #374151;
+}
+
+.autor strong {
+  display: block;
+  font-size: 16px;
+  color: #111827;
+}
+
+.autor span {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+
+
+.llamado {
+  background: #1f5f21;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.llamado h2 {
+  margin: 0 0 16px 0;
+  font-size: 32px;
+  color: white;
+}
+
+.llamado p {
+  max-width: 400px;
+  margin: 0 auto 28px auto;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #d1e7d3;
+}
+
+.llamadoBotones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.botonBlanco {
+  background: #f3f4f6;
+  color: #111827;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonBlanco:hover {
+  background: white;
+}
+
+.botonNaranja {
+  background: #a8500f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botonNaranja:hover {
+  background: #873f0c;
+}
+
+/*preguntas frecuentas*/
+
+.preguntasfrecuentes {
+  background: #f4f5f7;
+  padding: clamp(36px, 6vw, 56px) clamp(16px, 4vw, 20px);
+  text-align: center;
+}
+
+.titulofre {
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+.titulofre h2 {
+  margin: 0 0 10px;
+  color: #2a7d2a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.titulofre p {
+  margin: 0;
+  color: #111114;
+  font-size: clamp(26px, 4vw, 33px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.descargar,
+.crear,
+.divide,
+.seguro {
+  max-width: 750px;
+  margin: 10px auto;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 1px 3px rgb(17 17 20 / 5%);
+}
+
+.descargar h4,
+.crear h4,
+.divide h4,
+.seguro h4 {
+  margin: 0 0 8px;
+  color: #111114;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.descargar p,
+.crear p,
+.divide p,
+.seguro p {
+  margin: 0;
+  color: #6b6b73;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.preguntasfrecuentes > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 24px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111114;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.preguntasfrecuentes > a:hover {
+  background: #2a7d2a;
+  color: #ffffff;
+  border-color: #2a7d2a;
+}
+
+
+.listoesperar {
+  padding: clamp(40px, 6vw, 60px) clamp(16px, 4vw, 20px);
+  background: #1f6423;
+  text-align: center;
+}
+
+.esperarcuenta h2 {
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+}
+
+.listoesperar p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #d9eadb;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.botonverde,
+.botonrestaurante {
+  display: inline-block;
+  margin: 0 6px;
+}
+
+.botonverde a,
+.botonrestaurante a {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botonverde a {
+  background: #ffffff;
+  color: #111111;
+}
+
+.botonrestaurante a {
+  background: #e8751a;
+  color: #ffffff;
+}
+
+.botonverde a:hover {
+  background: #eeeeee;
+}
+
+.botonrestaurante a:hover {
+  background: #d15e05;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .pararestaurantes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .textoHero {
+    padding: clamp(28px, 5vw, 48px) clamp(16px, 5vw, 40px);
+  }
+
+  .heroImage {
+    min-height: clamp(200px, 46vw, 390px);
+    border-radius: 0;
+  }
+
+  .heroImage::before {
+    display: none;
+  }
+
+  .prestaurantes,
+  .restaurantetitulo,
+  .verplanes,
+  .paraimagen {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .paraimagen {
+    width: min(100%, 560px);
+    margin-top: 24px;
+  }
+
+  .comensales,
+  .grillaDestacados,
+  .grillaTestimonios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .comensales,
+  .destacados,
+  .grillaDestacados,
+  .grillaTestimonios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .destacados h2 {
+    margin-bottom: 8px;
+  }
+
+  .verTodos {
+    grid-column: 1;
+    justify-self: start;
+    margin-bottom: 18px;
+    padding-block: 10px;
+  }
+
+  .testimonio {
+    padding: 20px;
+  }
+
+  .descargar,
+  .crear,
+  .divide,
+  .seguro {
+    padding: 14px 16px;
+  }
+
+  .botonverde,
+  .botonrestaurante {
+    display: block;
+    max-width: 280px;
+    margin: 12px auto 0;
+  }
+
+  .botonverde a,
+  .botonrestaurante a {
+    display: block;
+  }
+}
+
+@media (max-width: 440px) {
+  .botones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .primario,
+  .secundario {
+    justify-content: center;
+  }
+
+  .stat strong {
+    font-size: 24px;
+  }
+
+  .stat span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}

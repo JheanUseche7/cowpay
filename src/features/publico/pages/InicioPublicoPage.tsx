@@ -1,11 +1,12 @@
 import { ArrowRight, Search } from "lucide-react";
-import styles from  "../components/styles/PasosParaUsarCowpay.module.css";
+import styles from "../styles/InicioPublicoPage.module.css";
 import PasosParaUsarCowpay from "../components/PasosParaUsarCowpay";
-import stylesPasos from "../components/PasosParaUsarCowpay";
+import stylesPasos from "../components/styles/PasosParaUsarCowpay.module.css";
 
 export function InicioPublicoPage() {
   return (
     <main>
+   
       <section className={styles.hero}>
         <div className={styles.textoHero}>
           <h1>
@@ -56,6 +57,7 @@ export function InicioPublicoPage() {
         </div>
       </section>
 
+      
       <section className={styles.comoFunciona}>
         <span className={styles.etiqueta}>CÓMO FUNCIONA</span>
         <h2>Tres pasos y ya estás comiendo</h2>
@@ -93,66 +95,55 @@ export function InicioPublicoPage() {
 
         <div className={styles.comensales}>
           <div className={styles.dividirsinpelear}>
-            <div className={styles.dividir}>
-              <h3>Divide sin pelear</h3>
-              <p>
-                Por consumo, en partes iguales, por porcentaje o monto manual.
-                Las partes siempre suman exactamente el total de la mesa.
-              </p>
-            </div>
+            <h3>Divide sin pelear</h3>
+            <p>
+              Por consumo, en partes iguales, por porcentaje o monto manual. Las
+              partes siempre suman exactamente el total de la mesa.
+            </p>
           </div>
 
           <div className={styles.reseñasvalen}>
-            <div className={styles.reseñassi}>
-              <h3>Reseñas que valen</h3>
-              <p>
-                Solo puede reseñar quien consumió y pagó allí. Se publican
-                anónimas, así que nadie se siente vigilado.
-              </p>
-            </div>
+            <h3>Reseñas que valen</h3>
+            <p>
+              Solo puede reseñar quien consumió y pagó allí. Se publican
+              anónimas, así que nadie se siente vigilado.
+            </p>
           </div>
 
           <div className={styles.todohistorial}>
-            <div className={styles.historial}>
-              <h3>Todo tu historial</h3>
-              <p>
-                Cada visita queda con su recibo descargable, lo que pediste y
-                cuánto pagaste. Útil cuando toca reportar gastos.
-              </p>
-            </div>
+            <h3>Todo tu historial</h3>
+            <p>
+              Cada visita queda con su recibo descargable, lo que pediste y
+              cuánto pagaste. Útil cuando toca reportar gastos.
+            </p>
           </div>
 
           <div className={styles.tufavorito}>
-            <div className={styles.favoritos}>
-              <h3>Tus favoritos a la mano</h3>
-              <p>
-                Guarda los restaurantes que te gustan y vuelve a pedir lo mismo
-                en dos toques.
-              </p>
-            </div>
+            <h3>Tus favoritos a la mano</h3>
+            <p>
+              Guarda los restaurantes que te gustan y vuelve a pedir lo mismo en
+              dos toques.
+            </p>
           </div>
 
           <div className={styles.amigosguardados}>
-            <div className={styles.amigos}>
-              <h3>Amigos guardados</h3>
-              <p>
-                Los que siempre comen contigo quedan listos para asignarles su
-                parte sin escribir nombres cada vez.
-              </p>
-            </div>
+            <h3>Amigos guardados</h3>
+            <p>
+              Los que siempre comen contigo quedan listos para asignarles su
+              parte sin escribir nombres cada vez.
+            </p>
           </div>
 
           <div className={styles.avisospedido}>
-            <div className={styles.avisos}>
-              <h3>Avisos de tu pedido</h3>
-              <p>
-                Te decimos cuándo entró a cocina, cuándo está listo y cuándo se
-                aprobó tu pago.
-              </p>
-            </div>
+            <h3>Avisos de tu pedido</h3>
+            <p>
+              Te decimos cuándo entró a cocina, cuándo está listo y cuándo se
+              aprobó tu pago.
+            </p>
           </div>
         </div>
       </section>
+
 
       <section className={styles.pararestaurantes}>
         <div className={styles.prestaurantes}>
@@ -175,10 +166,10 @@ export function InicioPublicoPage() {
         </div>
 
         <div className={styles.verplanes}>
-          <button className={styles.boton}>
+          <a href="/planes" className={styles.boton}>
             <ArrowRight size={16} />
             Ver planes
-          </button>
+          </a>
         </div>
 
         <div className={styles.paraimagen}>
@@ -194,6 +185,160 @@ export function InicioPublicoPage() {
             src="/media/publico/pararestaurantes3.png"
             alt="Personas viendo una pantalla"
           />
+        </div>
+      </section>
+
+     
+      <section className={styles.destacados}>
+        <span className={styles.etiquetaDirectorio}>DIRECTORIO</span>
+        <h2>Restaurantes destacados</h2>
+        <a href="/restaurantes" className={styles.verTodos}>
+          Ver los 120 →
+        </a>
+
+        <div className={styles.grillaDestacados}>
+          <div className={styles.tarjeta}>
+            <img src="/media/publico/frisby.png" alt="Frisby" />
+            <h3>Frisby</h3>
+            <p>Colombiana · Cra 3 #1233, Ibagué, Tolima</p>
+            <p>★ 4,4 (1.162 reseñas)</p>
+          </div>
+
+          <div className={styles.tarjeta}>
+            <img src="/media/publico/restaurante1.png" alt="Arepique" />
+            <h3>Arepique</h3>
+            <p>Desayunos · Chía · La Balsa</p>
+            <p>★ 4,5 (54 reseñas)</p>
+          </div>
+
+          <div className={styles.tarjeta}>
+            <img src="/media/publico/cafecentral.png" alt="Café Central" />
+            <h3>Café Central</h3>
+            <p>Cafetería · Cajicá</p>
+            <p>★ 4,8 (120 reseñas)</p>
+          </div>
+
+          <div className={styles.tarjeta}>
+            <img src="/media/publico/restaurant.png" alt="Restaurant" />
+            <h3>Restaurant</h3>
+            <p>Parrilla · Chía · Norte</p>
+            <p>★ 4,6 (73 reseñas)</p>
+          </div>
+        </div>
+      </section>
+
+      
+      <section className={styles.testimonios}>
+        <span className={styles.etiquetaTestimonios}>TESTIMONIOS</span>
+        <h2>Lo que dicen de CowPay</h2>
+
+        <div className={styles.grillaTestimonios}>
+          <div className={styles.testimonio}>
+            <p className={styles.estrellas}>★★★★★</p>
+            <p className={styles.frase}>
+              «Fuimos seis y cada quien pagó lo suyo en menos de dos minutos.
+              Antes eso era una discusión de veinte.»
+            </p>
+            <div className={styles.autor}>
+              <div className={styles.avatar}>L</div>
+              <div>
+                <strong>Laura Méndez</strong>
+                <span>Comensal desde Chía</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.testimonio}>
+            <p className={styles.estrellas}>★★★★★</p>
+            <p className={styles.frase}>
+              Dejé de imprimir cartas. Cambio un precio y en la mesa ya sale
+              actualizado. Solo eso me pagó el plan.
+            </p>
+            <div className={styles.autor}>
+              <div className={styles.avatar}>P</div>
+              <div>
+                <strong>Pedro Ramírez</strong>
+                <span>Don Pepe Burger</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.testimonio}>
+            <p className={styles.estrellas}>★★★★★</p>
+            <p className={styles.frase}>
+              Los meseros ya no cargan la calculadora. Se dedican a atender y la
+              caja se destapó.
+            </p>
+            <div className={styles.autor}>
+              <div className={styles.avatar}>C</div>
+              <div>
+                <strong>Camila Ortiz</strong>
+                <span>La Esquina Pizza</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section className={styles.preguntasfrecuentes}>
+        <section className={styles.titulofre}>
+          <h2>PREGUNTAS FRECUENTES</h2>
+          <p>Lo que más nos preguntan</p>
+        </section>
+
+        <div className={styles.descargar}>
+          <h4>¿Necesito descargar una aplicación?</h4>
+          <p>
+            No. El QR de la mesa abre CowPay en el navegador de tu celular.
+            Funciona igual en Android y en iPhone.
+          </p>
+        </div>
+
+        <div className={styles.crear}>
+          <h4>¿Tengo que crear cuenta para pedir?</h4>
+          <p>
+            No. Puedes pagar como invitado. Crear cuenta te da historial,
+            métodos de pago guardados y acceso a promociones y demás funciones.
+          </p>
+        </div>
+
+        <div className={styles.divide}>
+          <h4>¿Cómo se divide la cuenta?</h4>
+          <p>
+            Equitativamente, por ítems, individual o que uno pague todo. Se
+            calcula automático.
+          </p>
+        </div>
+
+        <div className={styles.seguro}>
+          <h4>¿Es seguro pagar por ahí?</h4>
+          <p>
+            Sí. Encriptamos tus datos, usamos procesadores certificados
+            (Stripe/Adyen), protegemos contra fraude y cumplimos regulaciones de
+            la DIAN y Superfinanciera.
+          </p>
+        </div>
+
+        <a href="/preguntas-frecuentes">Ver todas las preguntas</a>
+      </section>
+
+      <section className={styles.listoesperar}>
+        <div className={styles.esperarcuenta}>
+          <h2>¿Listo para no volver a esperar la cuenta?</h2>
+        </div>
+
+        <p>
+          Crear tu cuenta es gratis y toma menos de un minuto. Si tienes un
+          restaurante, escríbenos y te mostramos cómo funciona.
+        </p>
+
+        <div className={styles.botonverde}>
+          <a href="/registro">Crear cuenta gratis</a>
+        </div>
+
+        <div className={styles.botonrestaurante}>
+          <a href="/para-restaurantes">Soy un restaurante</a>
         </div>
       </section>
     </main>
