@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { PersonalPage } from "../../../../features/admin/pages/PersonalPage";
 import { requerirSesionAdmin } from "../../../../server/auth/admin";
-import { accesosPersonal, conRestauranteDePersonal } from "../../../../server/auth/personal";
+import { accesosPersonal } from "../../../../server/auth/personal";
 
 async function crearPersonal(datos: FormData) {
   "use server";
@@ -27,20 +27,20 @@ async function crearPersonal(datos: FormData) {
   let resultado = "error";
 
   try {
-    if (await buscarPorCorreo(email, restauranteId)) {
+    if (await buscarPorCorreo(email)) {
       resultado = "correo-ocupado";
     } else {
-      const alta = await conRestauranteDePersonal(restauranteId, () => auth.api.signUpEmail({
+      const alta = await auth.api.signUpEmail({
         body: {
           name: nombre.trim(),
           email,
           password,
           restauranteId,
         },
-      })).catch(() => null);
+      }).catch(() => null);
 
       // Better Auth puede devolver un usuario ficticio si otra alta ganó la carrera.
-      const cuenta = await buscarPorCorreo(email, restauranteId);
+      const cuenta = await buscarPorCorreo(email);
       if (cuenta) resultado = cuenta.id === alta?.user.id ? "creado" : "correo-ocupado";
     }
   } catch {
@@ -59,8 +59,8 @@ export default async function Page({
 }: {
   searchParams: Promise<{ alta?: string }>;
 }) {
-  const { user } = await requerirSesionAdmin();
+  await requerirSesionAdmin();
   const { alta } = await searchParams;
 
-  return <PersonalPage crearPersonal={crearPersonal} resultado={alta} enlacePersonal={`/personal/${encodeURIComponent(user.restauranteId)}`} />;
+  return <PersonalPage crearPersonal={crearPersonal} resultado={alta} />;
 }

@@ -1,19 +1,15 @@
-import Link from "next/link";
 import styles from "../styles/PersonalPage.module.css";
 
 export function PersonalPage({
   crearPersonal,
   resultado,
-  enlacePersonal,
 }: {
   crearPersonal: (datos: FormData) => Promise<void>;
   resultado?: string;
-  enlacePersonal: string;
 }) {
   return (
     <section className={styles.page}>
       <h1>Cuentas de personal</h1>
-      <p><Link href={enlacePersonal}>Abrir el enlace de acceso del restaurante</Link> para compartirlo con tu equipo.</p>
 
       <form className={styles.formulario} action={crearPersonal}>
         <label>
@@ -53,7 +49,7 @@ export function PersonalPage({
 
       {resultado === "creado" && <p role="status">Cuenta creada.</p>}
       {resultado === "campos" && <p role="alert">Revisa los campos del formulario.</p>}
-      {resultado === "correo-ocupado" && <p role="alert">Este correo electrónico ya está en uso para este cargo en tu restaurante.</p>}
+      {resultado === "correo-ocupado" && <p role="alert">Este correo electrónico ya está en uso para este cargo.</p>}
       {resultado === "error" && <p role="alert">No se pudo crear la cuenta. Intenta de nuevo en un momento.</p>}
     </section>
   );
