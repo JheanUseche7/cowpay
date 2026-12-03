@@ -5,6 +5,7 @@ import { accesosPersonal } from "./personal";
 
 export const authMesero = accesosPersonal.mesero.auth;
 
+// El panel llama a esta funcion antes de mostrarse para comprobar que el navegador tenga una sesion valida.
 export const requerirSesionMesero = cache(async () => {
   const session = await authMesero.api.getSession({ headers: await headers() });
 

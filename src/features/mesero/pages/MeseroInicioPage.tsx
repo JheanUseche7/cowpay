@@ -17,7 +17,7 @@ export function MeseroInicioPage() {
   const mesasEntregadas = 1;
 
   return (
-    <main>
+    <main className={styles.inicio}>
       <h1>¡Hola, Carlos!</h1>
       <p className={styles.parrafo}>Panel de control rápido y estado actual del salón</p>
       <article className={styles.estadoMesas}>

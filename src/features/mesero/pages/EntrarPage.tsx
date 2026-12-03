@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import styles from "../styles/EntrarPage.module.css";
 
+// Cliente del navegador: envia las solicitudes de acceso al backend de Mesero.
 const auth = createAuthClient({ basePath: "/api/auth/mesero" });
 
 export function EntrarPage() {
@@ -14,6 +15,7 @@ export function EntrarPage() {
   const [enviando, setEnviando] = useState(false);
   const [mostrarClave, setMostrarClave] = useState(false);
 
+  // Lee el formulario y pide al servidor que compruebe el correo y la clave.
   async function iniciarSesion(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
 

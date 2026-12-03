@@ -81,6 +81,7 @@ model Admin {
 }
 
 // Cuenta que crea el admin para un mesero de su restaurante.
+// Cuenta de una persona mesera; restauranteId indica a que restaurante pertenece.
 model Mesero {
   id String @id
   name String
@@ -231,6 +232,7 @@ model VerificacionAdmin {
   @@index([identifier])
 }
 
+// Better Auth guarda aqui los datos de acceso y la clave protegida, nunca la clave legible.
 model CredencialMesero {
   id                    String   @id
   accountId             String   @unique
@@ -248,6 +250,7 @@ model CredencialMesero {
   updatedAt             DateTime
 }
 
+// Cada registro representa una sesion activa del mesero en un navegador o dispositivo.
 model SessionMesero {
   id        String   @id
   token     String   @unique
@@ -260,6 +263,7 @@ model SessionMesero {
   user      Mesero   @relation(fields: [userId], references: [id])
 }
 
+// Guarda codigos temporales que Better Auth puede usar para verificar una cuenta o una solicitud.
 model VerificacionMesero {
   id         String   @id
   identifier String
