@@ -7,9 +7,8 @@ Usamos PostgreSQL en la nube para compartir los datos de prueba, Prisma para lee
 | Área | Qué tenemos en el código | Qué falta conectar |
 | --- | --- | --- |
 | SuperAdmin | Inicio y cierre de sesión, recuperación por correo, lista y ficha de restaurantes, creación y edición de restaurantes, desactivación y reactivación, y creación de Admin desde la ficha. | Completar la gestión de administradores y conectar el campo del logo. |
-| Admin | Inicio y cierre de sesión, panel protegido y formulario para crear cuentas de Mesero, Cocina o Cajero en su restaurante. | Listar y editar el personal, preparar bajas lógicas y conectar las solicitudes de recuperación. Admin solicita recuperación a SuperAdmin. |
-| Mesero | Inicio y cierre de sesión y panel protegido. Lo usamos como ejemplo de acceso del personal. | Conectar la solicitud de contraseña con el Admin de su restaurante. |
-| Cocina y Caja | Modelos y configuración de autenticación por cargo. Las cuentas se pueden crear desde Admin. | Conectar sus formularios, rutas de autenticación y protección del panel siguiendo el ejemplo de Mesero. |
+| Admin | Panel protegido, listado de personal, creación, desactivación, reactivación, eliminación y recuperación de contraseñas de su restaurante. | Conectar la solicitud de recuperación de Admin a SuperAdmin. |
+| Mesero, Cocina y Caja | Inicio y cierre de sesión, páginas protegidas y solicitud de contraseña al Admin de su restaurante. | Completar las operaciones de cada panel. |
 | Comensal | Modelo de cuenta y pantallas iniciales. | Conectar registro público, inicio y cierre de sesión. |
 
 ## Cómo probamos en nuestro computador
@@ -32,14 +31,15 @@ CRUD significa **crear, consultar, editar y dar de baja**. Podemos seguir el có
 | Editar | En la ficha, `guardarCambios` revisa lo que llegó del formulario y guarda los cambios con `update`. |
 | Dar de baja | En esa misma ficha, `cambiarEstado` guarda `INACTIVO` para desactivar o `ACTIVO` para reactivar. |
 
-### Nuestro primer paso para completar Cuentas de personal
+### Cuentas de personal
 
-1. Abrimos [la pantalla de personal](../src/features/admin/pages/PersonalPage.tsx) y [su página en el servidor](../src/app/admin/%28panel%29/personal/page.tsx). El formulario llama a `crearPersonal`. Esa función revisa la sesión, valida los campos y usa Better Auth para crear la cuenta según el cargo elegido. Better Auth guarda un hash para verificar la contraseña al iniciar sesión.
-2. Empezamos con un listado pequeño de Mesero. En la página del servidor, llamamos a `requerirSesionAdmin()`, tomamos `user.restauranteId` y consultamos los meseros que tengan ese mismo `restauranteId`. Pasamos a la pantalla solo los datos necesarios, como nombre y correo. Una vez funcione, hacemos lo mismo con Cocina y Caja.
-3. Para edición, comprobamos la sesión dentro de la acción que guarda y buscamos la cuenta por **su ID y el `restauranteId` de la sesión**. Así un Admin solo puede actuar sobre su propio personal, aunque alguien cambie el ID que envía el formulario. Las cuentas de personal todavía necesitan un campo de estado para la baja lógica. Cuando lo agreguemos, también tendremos que verificar ese estado al iniciar sesión y al consultar una sesión abierta.
-4. Probamos con dos restaurantes ficticios. Con el Admin del primero comprobamos que aparecen sus cuentas, que puede editar una de ellas cuando esa operación esté conectada y que no puede editar una del otro restaurante.
+El [panel de personal](../src/app/admin/%28panel%29/personal/page.tsx) obtiene el restaurante de la sesión del administrador en cada operación. **Desactivar** bloquea el acceso y cierra las sesiones. **Reactivar** permite iniciar sesión de nuevo. **Eliminar** borra la cuenta, su credencial y sus sesiones.
 
-Para conectar los demás accesos, seguimos el [ejemplo de login de Mesero](modelo-de-datos.md#login-de-mesero-como-ejemplo-para-el-equipo). Así cada quien puede trabajar en su pantalla y reutilizar la base de autenticación del servidor.
+El personal usa **Olvidé mi contraseña** en el acceso de su cargo. El administrador revisa la solicitud desde **Cuentas de personal** y puede aprobarla para enviar un enlace de un solo uso, válido durante 30 minutos. También puede asignar una contraseña nueva desde la cuenta. En ambos casos se cierran las sesiones anteriores y se envía un aviso sin incluir la contraseña.
+
+Configura `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en el `.env` de la instancia donde el administrador aprueba la solicitud. Con el remitente de prueba `onboarding@resend.dev`, el destinatario debe ser el correo de la cuenta de Resend. Para enviar a otros destinatarios, usa un remitente de un dominio verificado en Resend. Si el envío falla, el panel muestra el motivo y permite volver a intentar.
+
+Los enlaces apuntan a `BETTER_AUTH_URL`. En una prueba en el mismo computador, usa la dirección y el puerto que muestra `pnpm dev`. Si el empleado abre el enlace desde otro equipo, configura una URL de CowPay accesible desde ese equipo. Reinicia Next.js después de guardar el `.env`.
 
 ## Logo del restaurante
 

@@ -1,10 +1,12 @@
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 880px;
+  gap: 10px;
+  max-width: 960px;
   margin: 0 auto;
-  font-family: Inter, Arial, sans-serif;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif ;
+
 }
 
 .paso {
@@ -13,7 +15,6 @@
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-  text-align: left;
 }
 
 .pasoTitulo {
@@ -21,40 +22,51 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 34px;
+  font-size: 16px;
 }
 
 .pasoTitulo h3 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: #111827;
+  font-size: inherit;
 }
 
+
+
 .numero {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
   width: 28px;
   height: 28px;
   border-radius: 50%;
   background: #eef8ee;
-  color: #111827;          
+  color: #111827;
   font-size: 12px;
   font-weight: 700;
 }
 
 .paso p {
   margin: 0;
-  font-size: 16px;
-  line-height: 20px;
   color: #6b7280;
- 
+  font-size: 17px;
+  line-height: 1.5;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 700px) {
   .pasos {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paso {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .pasoTitulo {
+    margin-bottom: 12px;
+  }
+
+  .paso p {
+    font-size: 16px;
   }
 }
-

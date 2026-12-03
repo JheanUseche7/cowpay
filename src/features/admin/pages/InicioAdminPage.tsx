@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Clock,
   CreditCard,
@@ -83,9 +84,11 @@ const platosMasVendidos: PlatoVendido[] = [
 export function InicioAdminPage({
   nombreAdministrador,
   nombreRestaurante,
+  solicitudesPendientes,
 }: {
   nombreAdministrador: string;
   nombreRestaurante: string;
+  solicitudesPendientes: number;
 }) {
   return (
     <div className={styles.pagina}>
@@ -96,6 +99,14 @@ export function InicioAdminPage({
           Aquí tienes el estado actual de {nombreRestaurante} y los cobros procesados con CowPay hoy.
         </p>
       </header>
+
+      {solicitudesPendientes > 0 && (
+        <p>
+          <Link href="/admin/personal#solicitudes">
+            {solicitudesPendientes === 1 ? "1 solicitud de contraseña pendiente" : `${solicitudesPendientes} solicitudes de contraseña pendientes`}
+          </Link>
+        </p>
+      )}
 
       {/* Las 4 tarjetas de resumen */}
       <section className={styles.tarjetas} aria-label="Resumen del día">

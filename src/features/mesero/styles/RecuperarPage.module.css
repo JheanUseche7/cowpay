@@ -40,10 +40,12 @@ label.formularios {
 }
 
 .contenedorFormulario {
+  composes: campo from "../../personal/CampoConIcono.module.css";
+  --fondo-campo: #f7faf9;
   position: relative;
   border: 1px solid #8daba0;
   border-radius: 10px;
-  background: #f7faf9;
+  background: var(--fondo-campo);
 }
 
 .contenedorFormulario:focus-within {
@@ -75,6 +77,10 @@ input.formularios {
 input.formularios::placeholder {
   color: #4b625b;
 }
+
+.contenedorFormulario input[type="password"] { padding-inline: 12px; }
+.contenedorFormulario + label { margin-top: 14px; }
+.errorRestablecer { margin: 0 0 12px; color: #a02424; }
 
 .boton {
   min-height: 52px;

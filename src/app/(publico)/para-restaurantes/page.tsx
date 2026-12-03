@@ -1,5 +1,11 @@
-import { ParaRestaurantesPage } from "../../../features/publico/pages/ParaRestaurantesPage";
+import styles from "../../../features/publico/styles/ParaRestaurantesPage.module.css";
 
 export default function Page() {
-  return <ParaRestaurantesPage />;
+  return (
+    <main className={styles.page}>
+      <h1>Presentación para negocios</h1>
+      <p>Responsable: Jhean Useche</p>
+      <p>Aquí mostraremos: presentación para negocios</p>
+    </main>
+  );
 }
