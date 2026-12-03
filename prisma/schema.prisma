@@ -17,6 +17,25 @@ enum EstadoRestaurante {
   INACTIVO
 }
 
+enum CargoPersonal {
+  MESERO
+  COCINA
+  CAJA
+}
+
+model SolicitudClavePersonal {
+  cargo         CargoPersonal
+  cuentaId      String
+  restauranteId String
+  restaurante   Restaurante @relation(fields: [restauranteId], references: [id], onDelete: Cascade)
+  solicitadaEn  DateTime @default(now())
+  tokenHash     String? @unique
+  venceEn       DateTime?
+
+  @@id([cargo, cuentaId])
+  @@index([restauranteId, solicitadaEn])
+}
+
 // Aquí guardamos los restaurantes y podemos ver qué cuentas trabajan en cada uno.
 model Restaurante {
   id String @id @default(uuid())
@@ -28,6 +47,7 @@ model Restaurante {
   meseros Mesero[]
   cocinas Cocina[]
   cajeros Cajero[]
+  solicitudesClavePersonal SolicitudClavePersonal[]
 }
 
 // Es la cuenta que vamos a crear al preparar la base para administrar CowPay.
@@ -67,9 +87,11 @@ model Mesero {
   email String @unique
   emailVerified Boolean
   image String?
+  telefono String?
   createdAt DateTime
   updatedAt DateTime
   restauranteId String
+  activo Boolean @default(true)
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialMesero[]
   sessions SessionMesero[]
@@ -82,9 +104,11 @@ model Cocina {
   email String @unique
   emailVerified Boolean
   image String?
+  telefono String?
   createdAt DateTime
   updatedAt DateTime
   restauranteId String
+  activo Boolean @default(true)
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCocina[]
   sessions SessionCocina[]
@@ -97,9 +121,11 @@ model Cajero {
   email String @unique
   emailVerified Boolean
   image String?
+  telefono String?
   createdAt DateTime
   updatedAt DateTime
   restauranteId String
+  activo Boolean @default(true)
   restaurante Restaurante @relation(fields: [restauranteId], references: [id])
   accounts CredencialCajero[]
   sessions SessionCajero[]

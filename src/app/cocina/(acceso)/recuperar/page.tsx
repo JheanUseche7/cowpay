@@ -1,5 +1,6 @@
-import { RecuperarPage } from "../../../../features/cocina/pages/RecuperarPage";
+import { FormularioRecuperacion } from "../../../../features/personal/FormularioRecuperacion";
 
-export default function Page() {
-  return <RecuperarPage />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ enviada?: string }> }) {
+  const { enviada } = await searchParams;
+  return <FormularioRecuperacion cargo="COCINA" enviada={enviada === "1"} />;
 }

@@ -1,29 +1,51 @@
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { PersonalPage } from "../../../../features/admin/pages/PersonalPage";
+import { esCargoPersonal } from "../../../../features/personal/cargos";
 import { requerirSesionAdmin } from "../../../../server/auth/admin";
+import { enviarCorreoDeClave, notificarCambioDeClavePersonal } from "../../../../server/auth/correo-restablecimiento";
+import {
+  administrarCuentaPersonal,
+  cancelarSolicitudPersonal,
+  editarCuentaPersonal,
+  listarPersonal,
+  prepararEnlacePersonal,
+  retirarEnlacePersonal,
+  solicitudesDePersonal,
+} from "../../../../server/auth/gestion-personal";
+import { leerDatosPersonal, leerFotoPersonal } from "../../../../server/auth/datos-personal";
 import { accesosPersonal } from "../../../../server/auth/personal";
+
+function urlPersonal(alta: string, vista: unknown, formulario?: "crear" | { editar: string }) {
+  const query = new URLSearchParams({ alta });
+  if (esCargoPersonal(vista)) query.set("cargo", vista);
+  if (formulario === "crear") query.set("crear", "1");
+  if (formulario && formulario !== "crear") query.set("editar", formulario.editar);
+  return `/admin/personal?${query}`;
+}
 
 async function crearPersonal(datos: FormData) {
   "use server";
 
   const { user } = await requerirSesionAdmin();
   const { restauranteId } = user;
-  const nombre = datos.get("nombre");
-  const correo = datos.get("correo");
+  const perfil = leerDatosPersonal(datos);
   const password = datos.get("password");
   const cargo = datos.get("cargo");
+  const vista = datos.get("vista");
 
   if (
-    typeof nombre !== "string" || !nombre.trim() ||
-    typeof correo !== "string" || !correo.trim() ||
+    !perfil ||
     typeof password !== "string" || password.length < 8 || password.length > 128 ||
     (cargo !== "mesero" && cargo !== "cocina" && cargo !== "caja")
   ) {
-    redirect("/admin/personal?alta=campos");
+    redirect(urlPersonal("campos", vista, "crear"));
   }
 
+  const foto = await leerFotoPersonal(datos.get("foto"));
+  if (foto === false) redirect(urlPersonal("foto-invalida", vista, "crear"));
   const { auth, buscarPorCorreo } = accesosPersonal[cargo];
-  const email = correo.trim().toLowerCase();
+  const { name, email } = perfil;
   let resultado = "error";
 
   try {
@@ -32,10 +54,11 @@ async function crearPersonal(datos: FormData) {
     } else {
       const alta = await auth.api.signUpEmail({
         body: {
-          name: nombre.trim(),
+          name,
           email,
           password,
           restauranteId,
+          ...(foto && { image: foto }),
         },
       }).catch(() => null);
 
@@ -51,16 +74,115 @@ async function crearPersonal(datos: FormData) {
     console.error("No se pudo crear la cuenta de personal.");
   }
 
-  redirect(`/admin/personal?alta=${resultado}`);
+  redirect(urlPersonal(resultado, cargo.toUpperCase(), resultado !== "creado" ? "crear" : undefined));
 }
 
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ alta?: string }>;
+  searchParams: Promise<{ alta?: string; cargo?: string; crear?: string; editar?: string }>;
 }) {
-  await requerirSesionAdmin();
-  const { alta } = await searchParams;
+  const { user } = await requerirSesionAdmin();
+  const [cuentas, solicitudes, { alta, cargo, crear, editar }] = await Promise.all([
+    listarPersonal(user.restauranteId),
+    solicitudesDePersonal(user.restauranteId),
+    searchParams,
+  ]);
 
-  return <PersonalPage crearPersonal={crearPersonal} resultado={alta} />;
+  return <PersonalPage crearPersonal={crearPersonal} gestionarPersonal={gestionarPersonal}
+    cuentas={cuentas} solicitudes={solicitudes} resultado={alta}
+    cargoActivo={esCargoPersonal(cargo) ? cargo : "COCINA"} abrirCreacion={crear === "1"}
+    editarId={typeof editar === "string" ? editar : undefined} />;
+}
+
+async function gestionarPersonal(datos: FormData) {
+  "use server";
+
+  const { user } = await requerirSesionAdmin();
+  const { restauranteId } = user;
+  const cargo = datos.get("cargo");
+  const id = datos.get("id");
+  const operacion = datos.get("operacion");
+  const vista = datos.get("vista");
+
+  if (!esCargoPersonal(cargo) || typeof id !== "string" || !id || id.length > 128) {
+    redirect(urlPersonal("campos", vista));
+  }
+
+  const cuenta = { cargo, id, restauranteId };
+  let resultado = "error";
+  let vistaFinal = vista;
+  let formulario: { editar: string } | undefined;
+  try {
+    switch (operacion) {
+      case "activar":
+      case "inactivar":
+      case "eliminar":
+        resultado = (await administrarCuentaPersonal(cuenta, operacion)) ? operacion : "no-disponible";
+        break;
+      case "cancelar":
+        resultado = (await cancelarSolicitudPersonal(cuenta)).count ? "cancelada" : "no-disponible";
+        break;
+      case "enviar": {
+        const base = process.env.BETTER_AUTH_URL;
+        if (!base) break;
+        const enlace = new URL("/personal/restablecer", base);
+        const envio = await prepararEnlacePersonal(cuenta);
+        if (!envio) {
+          resultado = "no-disponible";
+          break;
+        }
+        enlace.searchParams.set("token", envio.token);
+        const enviado = await enviarCorreoDeClave(
+          envio.email,
+          "Recupera tu cuenta de personal de CowPay",
+          `Tu administrador aprobó el cambio de contraseña. Abre este enlace de un solo uso, válido por 30 minutos:\n${enlace}\n\nSi no pediste el cambio, puedes ignorar este correo.`,
+        );
+        if (!enviado) await retirarEnlacePersonal(cuenta, envio.token);
+        resultado = enviado ? "enviada" : "correo-error";
+        break;
+      }
+      case "editar": {
+        const perfil = leerDatosPersonal(datos);
+        const destino = datos.get("cargoNuevo");
+        const clave = String(datos.get("clave") ?? "");
+        const confirmacion = String(datos.get("confirmacion") ?? "");
+        formulario = { editar: id };
+        if (!perfil || !esCargoPersonal(destino)) {
+          resultado = "campos";
+          break;
+        }
+        if ((clave && (clave.length < 8 || clave.length > 128)) || clave !== confirmacion) {
+          resultado = "clave-invalida";
+          break;
+        }
+        const foto = await leerFotoPersonal(datos.get("foto"));
+        if (foto === false) {
+          resultado = "foto-invalida";
+          break;
+        }
+        const image = foto ?? (datos.has("quitarFoto") ? null : undefined);
+        const cambio = await editarCuentaPersonal(cuenta, destino, { ...perfil, image }, clave || undefined);
+        if (!cambio) {
+          resultado = "no-disponible";
+          break;
+        }
+        formulario = undefined;
+        vistaFinal = destino;
+        resultado = cambio.claveCambiada
+          ? (await notificarCambioDeClavePersonal(cambio.email) ? "clave-cambiada" : "clave-sin-correo")
+          : cambio.sesionesCerradas ? "perfil-sesiones" : "perfil-guardado";
+        break;
+      }
+    }
+  } catch (error) {
+    if (operacion === "editar" && error && typeof error === "object" && "code" in error && error.code === "P2002") {
+      resultado = "correo-ocupado";
+    } else {
+      console.error("No se pudo completar una operación de gestión del personal.");
+    }
+  }
+
+  revalidatePath("/admin");
+  redirect(urlPersonal(resultado, vistaFinal, formulario));
 }
