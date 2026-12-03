@@ -74,13 +74,15 @@
 }
 
 .entrada {
+  composes: campo from "../../personal/CampoConIcono.module.css";
+  --fondo-campo: #f7faf9;
   position: relative;
   display: flex;
   align-items: center;
   min-height: 52px;
   border: 1px solid #8daba0;
   border-radius: 10px;
-  background: #f7faf9;
+  background: var(--fondo-campo);
 }
 
 .entrada:has(input:focus) {

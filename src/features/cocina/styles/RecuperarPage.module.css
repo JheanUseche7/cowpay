@@ -67,13 +67,15 @@
 }
 
 .entradaConIcono {
+  composes: campo from "../../personal/CampoConIcono.module.css";
+  --fondo-campo: #fcfaf9;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 14px;
   border: 1px solid #d6cdc7;
   border-radius: 10px;
-  background-color: #fcfaf9;
+  background-color: var(--fondo-campo);
 }
 
 .entradaConIcono svg {

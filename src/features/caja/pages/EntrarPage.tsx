@@ -67,10 +67,6 @@ export function EntrarPage() {
 
       <section className={styles.acceso}>
         <div className={styles.contenido}>
-          <p className={styles.etiqueta}>
-            <Wallet size={14} aria-hidden="true" />
-            Panel de caja
-          </p>
           <h2>
             Ingresar como <span className={styles.acentoFormulario}>caja</span>
           </h2>

@@ -1,19 +1,25 @@
 import { CircleCheck, Flame, Mail } from "lucide-react";
 import Link from "next/link";
 import { enviarSolicitudPersonal } from "../../../server/auth/recuperacion-personal-actions";
+import {
+  BotonSolicitudClave,
+  ErrorSolicitudClave,
+} from "../../personal/ControlesSolicitudClave";
 import styles from "../styles/RecuperarPage.module.css";
 
 // Usa la acción de Oscar: guarda la solicitud y avisa al administrador del restaurante.
 const enviarSolicitudCocina = enviarSolicitudPersonal.bind(null, "COCINA");
 
-export function RecuperarPage({ enviada }: { enviada: boolean }) {
+export function RecuperarPage({
+  enviada,
+  error,
+}: {
+  enviada: boolean;
+  error?: string;
+}) {
   return (
     <main className={styles.page}>
       <div className={styles.tarjeta}>
-        <p className={styles.etiqueta}>
-          <Flame size={14} aria-hidden="true" />
-          Panel de cocina
-        </p>
         <h1>
           Solicitar cambio de <span className={styles.acento}>contraseña</span>
         </h1>
@@ -41,13 +47,16 @@ export function RecuperarPage({ enviada }: { enviada: boolean }) {
                   autoComplete="username"
                   placeholder="cocina@arepique.com"
                   maxLength={254}
+                  aria-invalid={error === "correo" || undefined}
+                  aria-describedby={
+                    error === "correo" ? "error-recuperacion" : undefined
+                  }
                   required
                 />
               </div>
 
-              <button type="submit" className={styles.boton}>
-                Enviar solicitud
-              </button>
+              <ErrorSolicitudClave error={error} />
+              <BotonSolicitudClave className={styles.boton} />
             </form>
           </>
         )}

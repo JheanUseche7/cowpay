@@ -1,12 +1,13 @@
 import { CircleCheck, Mail, Wallet } from "lucide-react";
 import Link from "next/link";
 import { enviarSolicitudPersonal } from "../../../server/auth/recuperacion-personal-actions";
+import { BotonSolicitudClave, ErrorSolicitudClave } from "../../personal/ControlesSolicitudClave";
 import styles from "../styles/RecuperarPage.module.css";
 
 // Usa la acción de Oscar: guarda la solicitud y avisa al administrador del restaurante.
 const enviarSolicitudCaja = enviarSolicitudPersonal.bind(null, "CAJA");
 
-export function RecuperarPage({ enviada }: { enviada: boolean }) {
+export function RecuperarPage({ enviada, error }: { enviada: boolean; error?: string }) {
   return (
     <main className={styles.page}>
       <div className={styles.tarjeta}>
@@ -41,13 +42,14 @@ export function RecuperarPage({ enviada }: { enviada: boolean }) {
                   autoComplete="username"
                   placeholder="caja@arepique.com"
                   maxLength={254}
+                  aria-invalid={error === "correo" || undefined}
+                  aria-describedby={error === "correo" ? "error-recuperacion" : undefined}
                   required
                 />
               </div>
 
-              <button type="submit" className={styles.boton}>
-                Enviar solicitud
-              </button>
+              <ErrorSolicitudClave error={error} />
+              <BotonSolicitudClave className={styles.boton} />
             </form>
           </>
         )}

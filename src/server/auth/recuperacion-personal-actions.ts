@@ -8,19 +8,22 @@ import { restablecerClavePersonal, solicitarClavePersonal } from "./gestion-pers
 
 export async function enviarSolicitudPersonal(cargo: CargoPersonal, datos: FormData) {
   if (!esCargoPersonal(cargo)) return;
-  const email = String(datos.get("correo") ?? "").trim().toLowerCase();
+  const ruta = `${cargosPersonal[cargo].ruta}/recuperar`;
+  const correo = datos.get("correo");
+  const email = typeof correo === "string" ? correo.trim().toLowerCase() : "";
 
-  if (email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    after(async () => {
-      try {
-        await solicitarClavePersonal(cargo, email);
-      } catch {
-        console.error("No se pudo registrar una solicitud de recuperación del personal.");
-      }
-    });
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    redirect(`${ruta}?error=correo`);
   }
 
-  redirect(`${cargosPersonal[cargo].ruta}/recuperar?enviada=1`);
+  try {
+    await solicitarClavePersonal(cargo, email);
+  } catch {
+    console.error("No se pudo registrar una solicitud de recuperación del personal.");
+    redirect(`${ruta}?error=envio`);
+  }
+
+  redirect(`${ruta}?enviada=1`);
 }
 
 export async function completarRestablecimientoPersonal(token: string, datos: FormData) {

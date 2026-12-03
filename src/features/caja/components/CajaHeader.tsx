@@ -29,13 +29,6 @@ export function CajaHeader({
         <span className={styles.inicial} aria-hidden="true">
           {nombreRestaurante[0]?.toUpperCase()}
         </span>
-        <div>
-          <p className={styles.nombre}>{nombreRestaurante}</p>
-          <p className={styles.area}>
-            <Wallet size={12} aria-hidden="true" />
-            Panel de caja
-          </p>
-        </div>
       </div>
 
       <CajaNav />
