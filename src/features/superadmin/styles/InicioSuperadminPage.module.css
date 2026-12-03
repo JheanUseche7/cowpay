@@ -1,7 +1,396 @@
 .page {
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1500px;
+  margin: 0 auto;
+  color: #172033;
 }
 
-.page h1 {
-  margin-top: 0;
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pageHeader p {
+  margin: 5px 0 0;
+  color: #778195;
+  font-size: 13px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e4e9f1;
+  border-radius: 8px;
+  background: #fff;
+  color: #4b5565;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.demoNote {
+  align-self: flex-end;
+  margin: -12px 0 -7px;
+  color: #8a94a6;
+  font-size: 11px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric,
+.chartCard,
+.alertsCard,
+.activityCard {
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(20 35 60 / 4%);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 15px 16px 13px;
+}
+
+.metricTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #657086;
+  font-size: 12px;
+}
+
+.metricTop > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metricIcon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.yellow {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.metric > strong {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.metric > small {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.positive {
+  color: #16a34a;
+}
+
+.negative,
+.urgent {
+  color: #dc2626;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.9fr);
+  gap: 14px;
+}
+
+.chartCard,
+.alertsCard,
+.activityCard {
+  min-width: 0;
+  padding: 16px;
+}
+
+.cardHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardHeading h2 {
+  margin: 0;
+  color: #202a3b;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.cardHeading p {
+  margin: 5px 0 0;
+  color: #8a94a6;
+  font-size: 11px;
+}
+
+.total {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #fff1e6;
+  color: #c2410c;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  height: 185px;
+  padding: 12px 4px 0;
+}
+
+.chartColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.barArea {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 20px;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  background: #f97316;
+}
+
+.day {
+  color: #7b8495;
+  font-size: 10px;
+}
+
+.alertsCard .cardHeading {
+  align-items: center;
+}
+
+.alertsCard .cardHeading > svg {
+  color: #f97316;
+}
+
+.alertList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 7px;
+  color: #374151;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.alert small {
+  color: #8992a2;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.alertDot {
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 50%;
+}
+
+.alertRed {
+  background: #fee2e2;
+}
+
+.alertRed .alertDot {
+  background: #ef4444;
+}
+
+.alertYellow {
+  background: #fef3c7;
+}
+
+.alertYellow .alertDot {
+  background: #f59e0b;
+}
+
+.alertBlue {
+  background: #dbeafe;
+}
+
+.alertBlue .alertDot {
+  background: #3b82f6;
+}
+
+.activityCard {
+  padding-bottom: 12px;
+}
+
+.historyLabel {
+  color: #9a3412;
+  font-size: 10px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 10px;
+  background: #f8fafc;
+  color: #788295;
+  font-weight: 500;
+}
+
+.table td {
+  padding: 11px 10px;
+  border-top: 1px solid #e7ebf2;
+  color: #4b5565;
+}
+
+.table th:first-child {
+  border-radius: 6px 0 0;
+}
+
+.table th:last-child {
+  border-radius: 0 6px 0 0;
+}
+
+.restaurantName {
+  color: #202a3b !important;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.statusDone {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.statusPending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.statusReview {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+@media (max-width: 1100px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .date {
+    align-self: flex-start;
+  }
+
+  .metrics {
+    gap: 9px;
+  }
+
+  .metric {
+    padding: 12px;
+  }
+
+  .metricTop {
+    font-size: 10px;
+  }
+
+  .metric > strong {
+    font-size: 22px;
+  }
+
+  .chartCard,
+  .alertsCard,
+  .activityCard {
+    padding: 13px;
+  }
 }
