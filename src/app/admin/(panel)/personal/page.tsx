@@ -124,8 +124,11 @@ async function gestionarPersonal(datos: FormData) {
         resultado = (await cancelarSolicitudPersonal(cuenta)).count ? "cancelada" : "no-disponible";
         break;
       case "enviar": {
-        const base = process.env.BETTER_AUTH_URL;
-        if (!base) break;
+        const base = URL.parse(process.env.BETTER_AUTH_URL?.trim() || "");
+        if (base?.protocol !== "http:" && base?.protocol !== "https:") {
+          resultado = "correo-url";
+          break;
+        }
         const enlace = new URL("/personal/restablecer", base);
         const envio = await prepararEnlacePersonal(cuenta);
         if (!envio) {
@@ -133,13 +136,13 @@ async function gestionarPersonal(datos: FormData) {
           break;
         }
         enlace.searchParams.set("token", envio.token);
-        const enviado = await enviarCorreoDeClave(
+        const estadoCorreo = await enviarCorreoDeClave(
           envio.email,
           "Recupera tu cuenta de personal de CowPay",
           `Tu administrador aprobó el cambio de contraseña. Abre este enlace de un solo uso, válido por 30 minutos:\n${enlace}\n\nSi no pediste el cambio, puedes ignorar este correo.`,
         );
-        if (!enviado) await retirarEnlacePersonal(cuenta, envio.token);
-        resultado = enviado ? "enviada" : "correo-error";
+        if (estadoCorreo !== "enviado") await retirarEnlacePersonal(cuenta, envio.token);
+        resultado = estadoCorreo === "enviado" ? "enviada" : estadoCorreo;
         break;
       }
       case "editar": {

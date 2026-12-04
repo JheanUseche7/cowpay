@@ -3,6 +3,7 @@ import { SuperadminHeader } from "../../../features/superadmin/components/Supera
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { authSuperAdmin } from "../../../server/auth/superadmin";
+import styles from "../../../features/superadmin/styles/SuperadminLayout.module.css";
 
 export const metadata = { robots: { index: false, follow: false } };
 
@@ -16,9 +17,9 @@ export default async function Layout({ children }: LayoutProps) {
     redirect("/superadmin/login");
   }
   return (
-    <div>
-      <SuperadminHeader />
-      {children}
+    <div className={styles.shell}>
+      <SuperadminHeader nombre="Jhean Carlos" />
+      <div className={styles.main}>{children}</div>
     </div>
   );
 }

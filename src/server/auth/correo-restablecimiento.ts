@@ -1,8 +1,8 @@
 import { after } from "next/server";
 
 export async function enviarCorreoDeClave(email: string, subject: string, text: string) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return false;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) return "correo-config";
 
   try {
     const respuesta = await fetch("https://api.resend.com/emails", {
@@ -12,23 +12,50 @@ export async function enviarCorreoDeClave(email: string, subject: string, text: 
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL || "CowPay <onboarding@resend.dev>",
+        from: process.env.RESEND_FROM_EMAIL?.trim() || "CowPay <onboarding@resend.dev>",
         to: email, subject, text,
       }),
       signal: AbortSignal.timeout(15_000),
     });
-    return respuesta.ok;
-  } catch {
-    return false;
+    if (respuesta.ok) return "enviado";
+    if (respuesta.status === 429) return "correo-limite";
+    if (respuesta.status >= 500) return "correo-conexion";
+
+    const error: { name?: string; message?: string } | null = await respuesta.json().catch(() => null);
+    const mensaje = String(error?.message ?? "");
+
+    if (respuesta.status === 403 && error?.name === "validation_error") {
+      if (/can only send testing emails/i.test(mensaje)) return "correo-prueba";
+      if (/domain is not verified/i.test(mensaje)) return "correo-dominio";
+    }
+
+    if (
+      respuesta.status === 401 ||
+      /api key is invalid/i.test(mensaje) ||
+      error?.name === "restricted_api_key" ||
+      error?.name === "suspended_api_key" ||
+      error?.name === "invalid_permission"
+    ) {
+      return "correo-credenciales";
+    }
+
+    return "correo-error";
+  } catch (error) {
+    console.error("No se pudo conectar con Resend", {
+      nombre: error instanceof Error ? error.name : "Error",
+      mensaje: error instanceof Error ? error.message : String(error),
+    });
+    return "correo-conexion";
   }
 }
 
-export function notificarCambioDeClavePersonal(email: string) {
-  return enviarCorreoDeClave(
+export async function notificarCambioDeClavePersonal(email: string) {
+  const resultado = await enviarCorreoDeClave(
     email,
     "Se cambió tu contraseña de CowPay",
     "Se cambió la contraseña de tu cuenta de personal y se cerraron tus sesiones abiertas. Si no esperabas este cambio, contacta al administrador de tu restaurante.",
   );
+  return resultado === "enviado";
 }
 
 export async function enviarCorreoRestablecimiento({
@@ -42,8 +69,8 @@ export async function enviarCorreoRestablecimiento({
   if (!email) return;
 
   after(async () => {
-    const enviado = await enviarCorreoDeClave(email, "Restablecer contraseña de CowPay",
+    const resultado = await enviarCorreoDeClave(email, "Restablecer contraseña de CowPay",
       `Abre este enlace para elegir una contraseña nueva:\n${url}\n\nSi no pediste este cambio, puedes ignorar el correo.`);
-    if (!enviado) console.error("No se pudo enviar el correo de recuperación.");
+    if (resultado !== "enviado") console.error("No se pudo enviar el correo de recuperación.", resultado);
   });
 }

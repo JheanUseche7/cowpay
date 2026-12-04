@@ -32,10 +32,6 @@ export function CocinaHeader({
         </span>
         <div>
           <p className={styles.nombre}>{nombreRestaurante}</p>
-          <p className={styles.area}>
-            <Flame size={12} aria-hidden="true" />
-            Panel de cocina
-          </p>
         </div>
       </div>
 

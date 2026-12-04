@@ -1,7 +1,7 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
-import { CircleAlert, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { Bell, CheckCircle2, CircleAlert, ClipboardList, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
@@ -48,18 +48,58 @@ export function EntrarPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.imagen} aria-hidden="true" />
+      <div className={styles.imagen}>
+        <Image
+          className={styles.logo}
+          src="/media/caja/logo.png"
+          alt="CowPay"
+          width={200}
+          height={100}
+        />
+        <div className={styles.mensaje}>
+          <h2>
+            Atiende cada mesa
+            <br />
+            <span>sin perder el ritmo.</span>
+          </h2>
+          <p>CowPay conecta a los meseros con la cocina y la caja.</p>
+          <ul className={styles.beneficios}>
+            <li>
+              <span className={styles.iconoBeneficio}>
+                <ClipboardList size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>Organizas tus pedidos</h3>
+                <p>Envía cada solicitud a la mesa correcta.</p>
+              </div>
+            </li>
+            <li>
+              <span className={styles.iconoBeneficio}>
+                <Bell size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>Sigues el estado de la mesa</h3>
+                <p>Recibes avisos cuando un pedido está listo.</p>
+              </div>
+            </li>
+            <li>
+              <span className={styles.iconoBeneficio}>
+                <CheckCircle2 size={20} aria-hidden="true" />
+              </span>
+              <div>
+                <h3>Atiendes sin enredos</h3>
+                <p>Todo el servicio organizado desde un solo lugar.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div className={styles.lado}>
         <section className={styles.contenedor} aria-labelledby="titulo-mesero">
           <header className={styles.encabezado}>
-            <Image
-              className={styles.logo}
-              src="/media/compartido/logo-cowpay-removebg.png"
-              alt="CowPay"
-              width={200}
-              height={100}
-            />
-            <h1 id="titulo-mesero">Acceso de mesero</h1>
+            <h1 id="titulo-mesero">
+              Ingresar como <span>mesero</span>
+            </h1>
             <p>
               Inicia sesión con tu correo y contraseña para empezar el turno.
             </p>

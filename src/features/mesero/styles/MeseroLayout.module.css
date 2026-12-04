@@ -5,9 +5,8 @@
 }
 
 .sidebar {
-  flex: 0 0 260px;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
+  flex: 0 0 236px;
+  overflow: hidden;
   padding: 0 14px;
   background: #374151;
 }
