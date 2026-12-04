@@ -40,7 +40,11 @@ export async function enviarCorreoDeClave(email: string, subject: string, text: 
     }
 
     return "correo-error";
-  } catch {
+  } catch (error) {
+    console.error("No se pudo conectar con Resend", {
+      nombre: error instanceof Error ? error.name : "Error",
+      mensaje: error instanceof Error ? error.message : String(error),
+    });
     return "correo-conexion";
   }
 }
